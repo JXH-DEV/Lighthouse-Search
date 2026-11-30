@@ -1,0 +1,33 @@
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+
+export const decodeEntities = value =>
+  value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, body) => {
+    if (body[0] !== '#') return NAMED[body.toLowerCase()] ?? whole;
+    const code = body[1].toLowerCase() === 'x' ? parseInt(body.slice(2), 16) : Number(body.slice(1));
+    return code <= 0x10ffff ? String.fromCodePoint(code) : whole;
+  });
+
+// Strip tags before and after decoding, because feeds often entity-encode their HTML.
+// This is for readability. The UI uses textContent, so XSS isn't the worry here.
+export function plainText(value, max = 300) {
+  const strip = s => s.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<\/?(p|br|div|li|ul|ol|h\d)\b[^>]*>/gi, ' ')
+    .replace(/<\/?[a-z][^>]*>/gi, '');
+  // cap the input so weird markup can't stall the regexes
+  const out = strip(decodeEntities(strip(String(value ?? '').slice(0, 8000)))).replace(/\s+/g, ' ').trim();
+  return out.length <= max ? out : `${out.slice(0, max).replace(/\s+\S*$/, '')}…`;
+}
+
+// lowercased and without accents
+export const words = value => String(value).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+// whole words only, so blocking "sex" doesn't block "Essex"
+export function termMatcher(terms) {
+  const phrases = terms.map(t => words(t).join(' ')).filter(Boolean);
+  return value => {
+    const haystack = ` ${words(value).join(' ')} `;
+    return phrases.some(p => haystack.includes(` ${p} `));
+  };
+}
+
+export const hostMatches = (host, domains) => domains.some(d => host === d || host.endsWith(`.${d}`));

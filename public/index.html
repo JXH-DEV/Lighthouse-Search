@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search only the sources you have approved.">
+  <meta name="color-scheme" content="light dark">
+  <title>Curated Search</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Curated Search</a>
+    <nav>
+      <label id="profile-wrap" hidden>Demo profile <select id="profile"></select></label>
+      <a href="admin.html">Manage sources</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Search only what you trust.</h1>
+      <p id="tagline" class="muted">Every result comes from an approved source.</p>
+
+      <form id="search-form" role="search" autocomplete="off">
+        <label for="q" class="sr-only">Search approved sources</label>
+        <!-- spellcheck is off because some browsers send typed text to a server to check it -->
+        <input id="q" name="q" type="search" maxlength="200" placeholder="Search approved sources" enterkeyhint="search" spellcheck="false" autocorrect="off" autocapitalize="off" autofocus>
+        <button type="submit">Search</button>
+      </form>
+      <p class="hint muted">Press <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.</p>
+      <div id="examples" class="examples"></div>
+
+      <div class="filters">
+        <div id="categories" class="chips" role="group" aria-label="Category"></div>
+        <label class="check"><input id="open-only" type="checkbox"> Open access sources only</label>
+        <label class="check"><input id="private-mode" type="checkbox" aria-describedby="private-help"> Private mode</label>
+      </div>
+      <p id="private-help" class="muted small private-help">Private mode only searches the built-in directory. Your words aren't sent to other sites or put in the address bar.</p>
+
+      <details id="source-panel">
+        <summary id="source-summary">Approved sources</summary>
+        <p class="muted small">Untick a source to leave it out of your searches. You cannot add sources here; only an administrator can.</p>
+        <ul id="source-list" class="source-list"></ul>
+      </details>
+    </section>
+
+    <p id="notice" class="notice" hidden></p>
+    <p id="privacy-note" class="notice privacy" role="status" hidden></p>
+    <p id="support-note" class="notice support" role="alert" hidden><strong>You are not alone.</strong> If you or someone you know is struggling, talk to an adult you trust, or find a free helpline for your country at <a href="https://findahelpline.com/" rel="noopener noreferrer">findahelpline.com</a>. If someone is in immediate danger, call your local emergency number now.</p>
+
+    <form id="access-form" class="panel" hidden>
+      <h2>Access code required</h2>
+      <p class="muted">This search is private. Enter the code from your administrator.</p>
+      <label for="access-code">Access code</label>
+      <input id="access-code" type="password" autocomplete="current-password" required>
+      <button type="submit">Continue</button>
+    </form>
+
+    <section aria-label="Search results">
+      <p id="status" class="status muted" role="status" aria-live="polite"></p>
+      <details id="report" hidden>
+        <summary id="report-summary"></summary>
+        <ul id="report-list" class="report"></ul>
+      </details>
+      <ol id="results" class="results"></ol>
+      <button id="more" class="secondary" type="button" hidden>Show more results</button>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    <p>Curated Search adds no ads or analytics and does not save search history. Outside private mode, your search words may be sent to live sources, and the hosting provider may keep its own logs.</p>
+    <p>Sources are approved by an administrator. Individual pages are not reviewed.</p>
+  </footer>
+  <noscript><p class="notice">This page needs JavaScript to search.</p></noscript>
+</body>
+</html>

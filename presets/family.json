@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "name": "Family",
+  "description": "A short list of age-appropriate reference and learning sources, chosen by a parent or school.",
+  "privacy": {
+    "protectPersonalData": true
+  },
+  "categories": [
+    {
+      "id": "reference",
+      "label": "Encyclopedias"
+    },
+    {
+      "id": "education",
+      "label": "Learning"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    }
+  ],
+  "moderation": {
+    "blockedDomains": [],
+    "blockedTerms": [
+      "porn",
+      "pornography",
+      "sex",
+      "sexual intercourse",
+      "nude",
+      "nudity",
+      "erotic",
+      "xxx",
+      "casino",
+      "gambling",
+      "betting",
+      "suicide",
+      "self harm",
+      "gore",
+      "cocaine",
+      "heroin"
+    ]
+  },
+  "sources": [
+    {
+      "id": "vikidia",
+      "name": "Vikidia (written for children)",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "weight": 1.5,
+      "domains": [
+        "en.vikidia.org"
+      ],
+      "api": "https://en.vikidia.org/w/api.php",
+      "pageUrl": "https://en.vikidia.org/wiki/{title}"
+    },
+    {
+      "id": "simple-wikipedia",
+      "name": "Simple English Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "simple.wikipedia.org"
+      ],
+      "api": "https://simple.wikipedia.org/w/api.php",
+      "pageUrl": "https://simple.wikipedia.org/wiki/{title}",
+      "weight": 1.2
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "category": "education",
+      "type": "wordpress",
+      "access": "open",
+      "domains": [
+        "nasa.gov"
+      ],
+      "site": "https://www.nasa.gov"
+    },
+    {
+      "id": "medlineplus",
+      "name": "MedlinePlus (US National Library of Medicine)",
+      "category": "health",
+      "type": "medlineplus",
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "medlineplus.gov"
+      ]
+    },
+    {
+      "id": "fmhy-kids",
+      "name": "FMHY picks: learning for children",
+      "category": "education",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "phet.colorado.edu",
+        "kidshealth.org",
+        "nandgame.com",
+        "onezoom.org",
+        "ptable.com",
+        "science.nasa.gov",
+        "mission-us.org",
+        "khanacademy.org"
+      ],
+      "links": [
+        {
+          "url": "https://phet.colorado.edu/",
+          "title": "PhET Interactive Simulations",
+          "description": "Play with science and maths simulations.",
+          "keywords": "science maths physics chemistry biology energy electricity forces gravity atoms games"
+        },
+        {
+          "url": "https://www.kidshealth.org/",
+          "title": "KidsHealth",
+          "description": "Health information written for children, teens and parents.",
+          "keywords": "health body food sleep feelings doctor kids"
+        },
+        {
+          "url": "https://nandgame.com/",
+          "title": "NandGame",
+          "description": "A puzzle game about how computers are built.",
+          "keywords": "computer coding logic puzzle game"
+        },
+        {
+          "url": "https://www.onezoom.org/",
+          "title": "OneZoom Tree of Life",
+          "description": "Explore how animals and plants are related.",
+          "keywords": "animals plants species nature evolution biology"
+        },
+        {
+          "url": "https://ptable.com/",
+          "title": "Ptable: periodic table",
+          "description": "Interactive periodic table.",
+          "keywords": "chemistry elements periodic table science atoms"
+        },
+        {
+          "url": "https://science.nasa.gov/photojournal/",
+          "title": "JPL Photojournal",
+          "description": "Pictures of the planets from NASA.",
+          "keywords": "space planets mars moon jupiter saturn solar system pictures astronomy"
+        },
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/",
+          "title": "NASA Earth Observatory",
+          "description": "Pictures of Earth from space, with explanations.",
+          "keywords": "earth space volcano weather ocean geography pictures"
+        },
+        {
+          "url": "https://www.mission-us.org/",
+          "title": "Mission US",
+          "description": "American history learning games.",
+          "keywords": "history games america learning"
+        },
+        {
+          "url": "https://www.khanacademy.org/science/health-and-medicine",
+          "title": "Khan Academy: health and medicine",
+          "description": "Free lessons about the human body.",
+          "keywords": "lessons body health science biology"
+        }
+      ]
+    },
+    {
+      "id": "approved-sites",
+      "name": "Approved websites (needs web provider)",
+      "category": "education",
+      "type": "web",
+      "enabled": false,
+      "access": "mixed",
+      "domains": [
+        "kids.britannica.com",
+        "bbc.co.uk"
+      ]
+    }
+  ]
+}

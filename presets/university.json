@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "name": "University",
+  "description": "Reference, teaching material and scholarly literature for students and staff.",
+  "privacy": {
+    "protectPersonalData": true
+  },
+  "categories": [
+    {
+      "id": "reference",
+      "label": "Reference"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "history",
+      "label": "History"
+    }
+  ],
+  "moderation": {
+    "blockedDomains": [],
+    "blockedTerms": []
+  },
+  "sources": [
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "en.wikipedia.org"
+      ],
+      "api": "https://en.wikipedia.org/w/api.php",
+      "pageUrl": "https://en.wikipedia.org/wiki/{title}"
+    },
+    {
+      "id": "wikibooks",
+      "name": "Wikibooks",
+      "category": "education",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "en.wikibooks.org"
+      ],
+      "api": "https://en.wikibooks.org/w/api.php",
+      "pageUrl": "https://en.wikibooks.org/wiki/{title}"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "category": "education",
+      "type": "wordpress",
+      "access": "open",
+      "domains": [
+        "nasa.gov"
+      ],
+      "site": "https://www.nasa.gov"
+    },
+    {
+      "id": "mdn",
+      "name": "MDN Web Docs",
+      "category": "engineering",
+      "type": "json",
+      "access": "open",
+      "domains": [
+        "developer.mozilla.org"
+      ],
+      "url": "https://developer.mozilla.org/api/v1/search?q={query}&size={limit}",
+      "results": "documents",
+      "fields": {
+        "title": "title",
+        "url": "https://developer.mozilla.org{mdn_url}",
+        "snippet": "summary"
+      }
+    },
+    {
+      "id": "medlineplus",
+      "name": "MedlinePlus (US National Library of Medicine)",
+      "category": "health",
+      "type": "medlineplus",
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "medlineplus.gov"
+      ]
+    },
+    {
+      "id": "europe-pmc",
+      "name": "Europe PMC",
+      "category": "research",
+      "type": "json",
+      "access": "mixed",
+      "domains": [
+        "europepmc.org"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST?query={query}&format=json&resultType=core&pageSize={limit}",
+      "results": "resultList.result",
+      "fields": {
+        "title": "title",
+        "url": "https://europepmc.org/article/{source}/{id}",
+        "snippet": "abstractText"
+      },
+      "method": "post"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv preprints",
+      "category": "research",
+      "type": "feed",
+      "access": "open",
+      "domains": [
+        "arxiv.org"
+      ],
+      "url": "https://export.arxiv.org/api/query?search_query=all:{query}&max_results={limit}",
+      "method": "post"
+    },
+    {
+      "id": "wikisource",
+      "name": "Wikisource (primary texts)",
+      "category": "history",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "en.wikisource.org"
+      ],
+      "api": "https://en.wikisource.org/w/api.php",
+      "pageUrl": "https://en.wikisource.org/wiki/{title}"
+    },
+    {
+      "id": "wiktionary",
+      "name": "Wiktionary",
+      "category": "reference",
+      "type": "mediawiki",
+      "enabled": false,
+      "access": "open",
+      "weight": 0.7,
+      "domains": [
+        "en.wiktionary.org"
+      ],
+      "api": "https://en.wiktionary.org/w/api.php",
+      "pageUrl": "https://en.wiktionary.org/wiki/{title}"
+    },
+    {
+      "id": "wikispecies",
+      "name": "Wikispecies",
+      "category": "reference",
+      "type": "mediawiki",
+      "enabled": false,
+      "access": "open",
+      "weight": 0.7,
+      "domains": [
+        "species.wikimedia.org"
+      ],
+      "api": "https://species.wikimedia.org/w/api.php",
+      "pageUrl": "https://species.wikimedia.org/wiki/{title}"
+    },
+    {
+      "id": "ethw",
+      "name": "Engineering and Technology History Wiki",
+      "category": "history",
+      "type": "mediawiki",
+      "enabled": false,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "ethw.org"
+      ],
+      "api": "https://ethw.org/w/api.php",
+      "pageUrl": "https://ethw.org/{title}"
+    },
+    {
+      "id": "hal",
+      "name": "HAL open archive",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 1,
+      "domains": [
+        "hal.science"
+      ],
+      "method": "post",
+      "url": "https://api.archives-ouvertes.fr/search/?q={query}&fl=title_s,uri_s,abstract_s&wt=json&rows={limit}",
+      "results": "response.docs",
+      "fields": {
+        "title": "title_s",
+        "url": "uri_s",
+        "snippet": "abstract_s"
+      }
+    },
+    {
+      "id": "fmhy-science",
+      "name": "FMHY picks: science and maths",
+      "category": "education",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "phet.colorado.edu",
+        "feynmanlectures.caltech.edu",
+        "ciechanow.ski",
+        "betterexplained.com",
+        "tutorial.math.lamar.edu",
+        "wumbo.net",
+        "oeis.org",
+        "chem.libretexts.org",
+        "ptable.com",
+        "onezoom.org"
+      ],
+      "links": [
+        {
+          "url": "https://phet.colorado.edu/",
+          "title": "PhET Interactive Simulations",
+          "description": "Free interactive science and maths simulations from the University of Colorado.",
+          "keywords": "physics chemistry biology maths science simulation experiment energy waves electricity forces gravity atoms"
+        },
+        {
+          "url": "https://www.feynmanlectures.caltech.edu/",
+          "title": "The Feynman Lectures on Physics",
+          "description": "Richard Feynman's introductory physics lectures, free to read online.",
+          "keywords": "physics mechanics electromagnetism quantum thermodynamics lecture"
+        },
+        {
+          "url": "https://ciechanow.ski/",
+          "title": "Bartosz Ciechanowski: interactive explainers",
+          "description": "Interactive articles explaining how physical and mechanical things work.",
+          "keywords": "physics engineering light optics gears mechanical watch gps sound airfoil camera lens"
+        },
+        {
+          "url": "https://betterexplained.com/",
+          "title": "BetterExplained",
+          "description": "Intuition-first guides to maths topics.",
+          "keywords": "maths mathematics calculus algebra exponential logarithm fourier probability"
+        },
+        {
+          "url": "https://tutorial.math.lamar.edu/",
+          "title": "Paul's Online Math Notes",
+          "description": "Notes and practice problems for algebra, calculus and differential equations.",
+          "keywords": "maths mathematics algebra calculus textbook differential equations practice integral derivative"
+        },
+        {
+          "url": "https://wumbo.net/",
+          "title": "Wumbo",
+          "description": "Visual reference for maths symbols, formulas and ideas.",
+          "keywords": "maths mathematics formula symbol geometry trigonometry"
+        },
+        {
+          "url": "https://oeis.org/",
+          "title": "OEIS: Encyclopedia of Integer Sequences",
+          "description": "Searchable database of integer sequences.",
+          "keywords": "maths mathematics number sequence integer fibonacci prime combinatorics"
+        },
+        {
+          "url": "https://chem.libretexts.org/",
+          "title": "LibreTexts Chemistry",
+          "description": "Open chemistry textbooks.",
+          "keywords": "chemistry textbook organic inorganic physical analytical reaction molecule"
+        },
+        {
+          "url": "https://ptable.com/",
+          "title": "Ptable: interactive periodic table",
+          "description": "Interactive periodic table with element properties.",
+          "keywords": "chemistry periodic table element atom isotope electron"
+        },
+        {
+          "url": "https://www.onezoom.org/",
+          "title": "OneZoom Tree of Life",
+          "description": "Explore how living species are related.",
+          "keywords": "biology evolution species animals plants tree of life taxonomy"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-space",
+      "name": "FMHY picks: space and Earth",
+      "category": "education",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "science.nasa.gov",
+        "in-the-sky.org"
+      ],
+      "links": [
+        {
+          "url": "https://science.nasa.gov/photojournal/",
+          "title": "JPL Photojournal",
+          "description": "NASA archive of planetary images.",
+          "keywords": "space planets mars moon jupiter saturn solar system images astronomy"
+        },
+        {
+          "url": "https://in-the-sky.org/",
+          "title": "In-The-Sky.org",
+          "description": "Astronomy news and guides to what is visible in the night sky.",
+          "keywords": "astronomy space night sky stars planets moon eclipse meteor comet telescope"
+        },
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/",
+          "title": "NASA Earth Observatory",
+          "description": "Satellite images and articles about Earth.",
+          "keywords": "earth satellite climate weather volcano wildfire ocean geography environment"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-computing",
+      "name": "FMHY picks: engineering and computing",
+      "category": "engineering",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "nptel.ac.in",
+        "kicad.org",
+        "freecodecamp.org",
+        "theodinproject.com",
+        "fullstackopen.com",
+        "javascript.info",
+        "teachyourselfcs.com",
+        "cs50.harvard.edu",
+        "cemc.uwaterloo.ca",
+        "nandgame.com",
+        "craftinginterpreters.com",
+        "portswigger.net",
+        "cheatsheetseries.owasp.org",
+        "selectstarsql.com"
+      ],
+      "links": [
+        {
+          "url": "https://nptel.ac.in/courses",
+          "title": "NPTEL courses",
+          "description": "Engineering and science courses from Indian Institutes of Technology.",
+          "keywords": "engineering course lecture electrical mechanical civil electronics telecommunications computer science"
+        },
+        {
+          "url": "https://www.kicad.org/",
+          "title": "KiCad",
+          "description": "Free, open-source schematic and circuit board design software.",
+          "keywords": "electronics engineering circuit pcb schematic design spice hardware"
+        },
+        {
+          "url": "https://www.freecodecamp.org/",
+          "title": "freeCodeCamp",
+          "description": "Free interactive programming courses.",
+          "keywords": "programming coding course web development javascript python"
+        },
+        {
+          "url": "https://www.theodinproject.com/",
+          "title": "The Odin Project",
+          "description": "Free full-stack web development curriculum.",
+          "keywords": "programming coding web development html css javascript course"
+        },
+        {
+          "url": "https://fullstackopen.com/en/",
+          "title": "Full Stack Open",
+          "description": "University of Helsinki course in modern web development.",
+          "keywords": "programming web development react node course university"
+        },
+        {
+          "url": "https://javascript.info/",
+          "title": "The Modern JavaScript Tutorial",
+          "description": "Step-by-step JavaScript reference and tutorial.",
+          "keywords": "programming javascript tutorial fetch promise browser web api"
+        },
+        {
+          "url": "https://teachyourselfcs.com/",
+          "title": "Teach Yourself Computer Science",
+          "description": "Recommended books and courses for studying computer science.",
+          "keywords": "computer science book algorithms operating systems networking databases"
+        },
+        {
+          "url": "https://cs50.harvard.edu/x/",
+          "title": "CS50: Introduction to Computer Science",
+          "description": "Harvard's free introductory computer science course.",
+          "keywords": "computer science programming course harvard algorithms python"
+        },
+        {
+          "url": "https://cemc.uwaterloo.ca/resources/courseware",
+          "title": "CEMC courseware",
+          "description": "Maths and computer science courseware from the University of Waterloo.",
+          "keywords": "computer science maths mathematics course school"
+        },
+        {
+          "url": "https://nandgame.com/",
+          "title": "NandGame",
+          "description": "Build a computer from logic gates in a puzzle game.",
+          "keywords": "computer logic gates hardware electronics puzzle game coding"
+        },
+        {
+          "url": "https://craftinginterpreters.com/",
+          "title": "Crafting Interpreters",
+          "description": "A free book on building programming language interpreters.",
+          "keywords": "programming compiler interpreter language book"
+        },
+        {
+          "url": "https://portswigger.net/web-security",
+          "title": "PortSwigger Web Security Academy",
+          "description": "Free web security lessons and labs.",
+          "keywords": "cybersecurity security web vulnerability course"
+        },
+        {
+          "url": "https://cheatsheetseries.owasp.org/",
+          "title": "OWASP Cheat Sheet Series",
+          "description": "Concise application security guidance.",
+          "keywords": "cybersecurity security application authentication encryption developer"
+        },
+        {
+          "url": "https://selectstarsql.com/",
+          "title": "Select Star SQL",
+          "description": "Interactive SQL lessons.",
+          "keywords": "sql database programming data tutorial"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-health",
+      "name": "FMHY picks: health",
+      "category": "health",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "healthdirect.gov.au",
+        "nhs.uk",
+        "findahelpline.com",
+        "nhlbi.nih.gov",
+        "nutritionsource.hsph.harvard.edu",
+        "radiopaedia.org",
+        "khanacademy.org",
+        "stopthebleed.org",
+        "openprescribing.net"
+      ],
+      "links": [
+        {
+          "url": "https://www.healthdirect.gov.au/",
+          "title": "Healthdirect Australia",
+          "description": "Government-funded health information.",
+          "keywords": "health symptoms conditions medicine government asthma diabetes flu fever"
+        },
+        {
+          "url": "https://www.nhs.uk/mental-health/",
+          "title": "NHS: mental health",
+          "description": "Mental health information and self-help from the UK National Health Service.",
+          "keywords": "health mental anxiety depression stress sleep wellbeing nhs"
+        },
+        {
+          "url": "https://findahelpline.com/",
+          "title": "Find A Helpline",
+          "description": "Directory of free crisis and support helplines by country.",
+          "keywords": "helpline crisis support mental health suicide emergency"
+        },
+        {
+          "url": "https://www.nhlbi.nih.gov/calculate-your-bmi",
+          "title": "NIH BMI calculator",
+          "description": "Body mass index calculator from the US National Institutes of Health.",
+          "keywords": "health bmi weight body mass index calculator"
+        },
+        {
+          "url": "https://nutritionsource.hsph.harvard.edu/",
+          "title": "The Nutrition Source",
+          "description": "Nutrition guidance from Harvard's School of Public Health.",
+          "keywords": "health nutrition food diet vitamins healthy eating"
+        },
+        {
+          "url": "https://radiopaedia.org/",
+          "title": "Radiopaedia",
+          "description": "Collaborative radiology reference used in medical study.",
+          "keywords": "medicine medical radiology anatomy imaging xray ct mri"
+        },
+        {
+          "url": "https://www.khanacademy.org/science/health-and-medicine",
+          "title": "Khan Academy: health and medicine",
+          "description": "Free lessons on physiology and disease.",
+          "keywords": "health medicine physiology anatomy disease lesson biology"
+        },
+        {
+          "url": "https://www.stopthebleed.org/get-trained/",
+          "title": "Stop the Bleed training",
+          "description": "First aid training for severe bleeding.",
+          "keywords": "health first aid emergency bleeding injury training"
+        },
+        {
+          "url": "https://openprescribing.net/",
+          "title": "OpenPrescribing",
+          "description": "Trends in NHS prescribing data.",
+          "keywords": "health prescription data nhs medicine drugs statistics"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-research",
+      "name": "FMHY picks: research",
+      "category": "research",
+      "type": "links",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 1.1,
+      "domains": [
+        "pmc.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "medrxiv.org",
+        "biorxiv.org",
+        "zenodo.org",
+        "scholar.archive.org",
+        "core.ac.uk",
+        "explore.openaire.eu",
+        "openalex.org",
+        "science.gov",
+        "ideas.repec.org",
+        "retractionwatch.com",
+        "re3data.org",
+        "gbif.org"
+      ],
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/",
+          "title": "PubMed Central",
+          "description": "Free full-text archive of biomedical and life science articles.",
+          "keywords": "research papers journal medicine biology biomedical open access"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/",
+          "title": "PubMed",
+          "description": "Index of biomedical literature; abstracts are free, full text varies.",
+          "keywords": "research papers journal medicine biology abstracts"
+        },
+        {
+          "url": "https://www.medrxiv.org/",
+          "title": "medRxiv",
+          "description": "Medical preprints that have not been peer reviewed.",
+          "keywords": "research preprint medicine health papers"
+        },
+        {
+          "url": "https://www.biorxiv.org/",
+          "title": "bioRxiv",
+          "description": "Biology preprints that have not been peer reviewed.",
+          "keywords": "research preprint biology papers"
+        },
+        {
+          "url": "https://zenodo.org/",
+          "title": "Zenodo",
+          "description": "Open repository for research papers, data and software, hosted by CERN.",
+          "keywords": "research papers data software repository open"
+        },
+        {
+          "url": "https://scholar.archive.org/",
+          "title": "Internet Archive Scholar",
+          "description": "Search of preserved scholarly papers.",
+          "keywords": "research papers scholarly archive journal"
+        },
+        {
+          "url": "https://core.ac.uk/",
+          "title": "CORE",
+          "description": "Aggregator of open access research papers.",
+          "keywords": "research papers open access repository"
+        },
+        {
+          "url": "https://explore.openaire.eu/",
+          "title": "OpenAIRE Explore",
+          "description": "European open research graph.",
+          "keywords": "research papers europe open access funding"
+        },
+        {
+          "url": "https://openalex.org/",
+          "title": "OpenAlex",
+          "description": "Open catalogue of scholarly works.",
+          "keywords": "research papers citations scholarly catalogue"
+        },
+        {
+          "url": "https://www.science.gov/",
+          "title": "Science.gov",
+          "description": "Search across US federal science agencies.",
+          "keywords": "research science government federal reports papers"
+        },
+        {
+          "url": "https://ideas.repec.org/",
+          "title": "IDEAS / RePEc",
+          "description": "Economics research bibliography.",
+          "keywords": "research economics papers finance policy"
+        },
+        {
+          "url": "https://retractionwatch.com/",
+          "title": "Retraction Watch",
+          "description": "Reporting on retracted research.",
+          "keywords": "research integrity retraction misconduct journal"
+        },
+        {
+          "url": "https://www.re3data.org/",
+          "title": "re3data",
+          "description": "Registry of research data repositories.",
+          "keywords": "research data repository registry dataset"
+        },
+        {
+          "url": "https://www.gbif.org/",
+          "title": "GBIF",
+          "description": "Open biodiversity data.",
+          "keywords": "research biodiversity species data biology environment"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-history",
+      "name": "FMHY picks: history",
+      "category": "history",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "human.libretexts.org",
+        "siarchives.si.edu",
+        "histography.io",
+        "blackpast.org",
+        "smarthistory.org",
+        "ancientgraffiti.org",
+        "arachne.dainst.org",
+        "historicaltechtree.com",
+        "info.cern.ch",
+        "loc.gov",
+        "europeana.eu"
+      ],
+      "links": [
+        {
+          "url": "https://human.libretexts.org/Bookshelves/History",
+          "title": "LibreTexts History",
+          "description": "Open history textbooks.",
+          "keywords": "history textbook ancient medieval modern world"
+        },
+        {
+          "url": "https://siarchives.si.edu/",
+          "title": "Smithsonian Institution Archives",
+          "description": "Historical photographs and documents from the Smithsonian.",
+          "keywords": "history archive museum photographs documents primary sources america science"
+        },
+        {
+          "url": "https://histography.io/",
+          "title": "Histography",
+          "description": "Interactive timeline of historical events.",
+          "keywords": "history timeline events world"
+        },
+        {
+          "url": "https://www.blackpast.org/",
+          "title": "BlackPast",
+          "description": "Reference encyclopedia of African and African American history.",
+          "keywords": "history african american africa encyclopedia civil rights"
+        },
+        {
+          "url": "https://smarthistory.org/",
+          "title": "Smarthistory",
+          "description": "Essays and videos on art and cultural history.",
+          "keywords": "history art culture architecture museum ancient renaissance"
+        },
+        {
+          "url": "https://ancientgraffiti.org/",
+          "title": "The Ancient Graffiti Project",
+          "description": "Handwritten inscriptions from early Roman cities.",
+          "keywords": "history ancient rome roman pompeii inscriptions latin archaeology"
+        },
+        {
+          "url": "https://arachne.dainst.org/",
+          "title": "Arachne",
+          "description": "Archaeological object database of the German Archaeological Institute.",
+          "keywords": "history archaeology ancient objects sculpture database"
+        },
+        {
+          "url": "https://www.historicaltechtree.com/",
+          "title": "Historical Tech Tree",
+          "description": "Timeline showing how inventions built on one another.",
+          "keywords": "history technology invention timeline discovery"
+        },
+        {
+          "url": "https://info.cern.ch/",
+          "title": "info.cern.ch: the first website",
+          "description": "CERN's home for the first website and the early web.",
+          "keywords": "history web internet computing cern technology"
+        },
+        {
+          "url": "https://www.loc.gov/collections/chronicling-america/titles/",
+          "title": "Chronicling America",
+          "description": "Historic American newspapers from the Library of Congress.",
+          "keywords": "history newspapers archive america primary sources"
+        },
+        {
+          "url": "https://www.europeana.eu/en/collections/topic/18-newspapers",
+          "title": "Europeana Newspapers",
+          "description": "Historical European newspapers.",
+          "keywords": "history newspapers archive europe primary sources"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-humanities",
+      "name": "FMHY picks: reference and humanities",
+      "category": "reference",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "plato.stanford.edu",
+        "earlymoderntexts.com",
+        "omniglot.com",
+        "newworldencyclopedia.org"
+      ],
+      "links": [
+        {
+          "url": "https://plato.stanford.edu/index.html",
+          "title": "Stanford Encyclopedia of Philosophy",
+          "description": "Scholarly, peer-reviewed philosophy encyclopedia.",
+          "keywords": "philosophy ethics logic encyclopedia knowledge mind politics"
+        },
+        {
+          "url": "https://www.earlymoderntexts.com/",
+          "title": "Early Modern Texts",
+          "description": "Classic early modern philosophy in readable English.",
+          "keywords": "philosophy descartes hume kant locke texts"
+        },
+        {
+          "url": "https://www.omniglot.com/index.htm",
+          "title": "Omniglot",
+          "description": "Encyclopedia of writing systems and languages.",
+          "keywords": "language writing alphabet script linguistics"
+        },
+        {
+          "url": "https://www.newworldencyclopedia.org/",
+          "title": "New World Encyclopedia",
+          "description": "General reference encyclopedia.",
+          "keywords": "encyclopedia reference history culture science"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-data",
+      "name": "FMHY picks: world data",
+      "category": "research",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "ourworldindata.org",
+        "atlas.hks.harvard.edu",
+        "datacatalog.worldbank.org"
+      ],
+      "links": [
+        {
+          "url": "https://ourworldindata.org/",
+          "title": "Our World in Data",
+          "description": "Charts and data on global problems.",
+          "keywords": "statistics data world population health climate energy poverty economy"
+        },
+        {
+          "url": "https://atlas.hks.harvard.edu/",
+          "title": "Atlas of Economic Complexity",
+          "description": "Trade and economic growth data from Harvard.",
+          "keywords": "economics trade growth data statistics country"
+        },
+        {
+          "url": "https://datacatalog.worldbank.org/",
+          "title": "World Bank Data Catalog",
+          "description": "Development datasets from the World Bank.",
+          "keywords": "data statistics development economy dataset country"
+        }
+      ]
+    },
+    {
+      "id": "approved-sites",
+      "name": "Approved websites (needs web provider)",
+      "category": "education",
+      "type": "web",
+      "enabled": false,
+      "access": "mixed",
+      "domains": [
+        "phet.colorado.edu",
+        "plato.stanford.edu",
+        "smarthistory.org"
+      ]
+    }
+  ]
+}

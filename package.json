@@ -1,0 +1,14 @@
+{
+  "name": "curated-search",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Moderated metasearch over sources you approve.",
+  "type": "module",
+  "engines": { "node": ">=20.10" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test"
+  }
+}

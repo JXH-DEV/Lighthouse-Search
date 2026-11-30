@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>Manage sources · Curated Search</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" type="module"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Curated Search</a>
+    <nav>
+      <label id="profile-wrap" hidden>Demo profile <select id="profile"></select></label>
+      <button id="sign-out" type="button" class="link" hidden>Sign out</button>
+      <a href="./">Back to search</a>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <h1>Manage sources</h1>
+    <p id="banner" class="notice" hidden></p>
+    <p id="status" class="muted" role="status" aria-live="polite">Loading…</p>
+
+    <form id="login" class="panel" hidden>
+      <h2>Administrator sign-in</h2>
+      <label class="field">Admin token
+        <input id="token" type="password" autocomplete="current-password" required>
+        <small>The ADMIN_TOKEN set on the server. It is kept only until this tab closes.</small>
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <div id="editor" hidden>
+      <section class="panel">
+        <h2>Sources</h2>
+        <p class="muted small">Only results on a source's allowed domains are ever shown.</p>
+        <ul id="sources" class="admin-sources"></ul>
+        <button id="add-source" type="button" class="secondary">Add a source</button>
+      </section>
+
+      <section class="panel">
+        <h2>Privacy</h2>
+        <label class="check"><input id="protect-personal" type="checkbox"> Keep searches that look like they contain personal data away from outside sources</label>
+        <p class="muted small">Checks for email addresses, phone numbers, payment card numbers, US social security numbers and IBANs. It cannot recognise names, addresses or most national ID numbers.</p>
+        <h2>Content rules</h2>
+        <label class="field">Blocked domains
+          <textarea id="blocked-domains" rows="4" spellcheck="false"></textarea>
+          <small>One per line. Subdomains are blocked too. This overrides every source.</small>
+        </label>
+        <label class="field">Blocked words and phrases
+          <textarea id="blocked-terms" rows="6" spellcheck="false"></textarea>
+          <small>One per line, whole words. Blocks matching searches and hides results whose title, summary or address contains them. This does not inspect the full page.</small>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Identity and categories</h2>
+        <label class="field">List name <input id="policy-name" type="text" maxlength="80"></label>
+        <label class="field">Description shown to searchers <input id="policy-description" type="text" maxlength="300"></label>
+        <label class="field">Categories
+          <textarea id="categories" rows="6" spellcheck="false"></textarea>
+          <small>One per line as <code>id | Label</code>.</small>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Backup and sharing</h2>
+        <p class="muted small">Export the whole list to back it up or share it with another school, family or department. Review an imported file before saving it.</p>
+        <div class="actions">
+          <button id="export" type="button" class="secondary">Export JSON</button>
+          <label class="field">Import JSON <input id="import" type="file" accept="application/json,.json"></label>
+        </div>
+      </section>
+
+      <div class="savebar">
+        <div class="actions">
+          <button id="save" type="button">Save changes</button>
+          <button id="discard" type="button" class="secondary">Discard</button>
+          <span id="dirty" class="muted small" role="status"></span>
+        </div>
+        <ul id="problems" class="bad small"></ul>
+      </div>
+    </div>
+
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form id="source-form" novalidate>
+        <h2 id="dialog-title">Source</h2>
+        <div id="source-fields"></div>
+        <ul id="source-problems" class="bad small" role="alert"></ul>
+        <fieldset id="tester" class="panel">
+          <legend>Test this source</legend>
+          <div class="actions">
+            <input id="test-query" type="text" placeholder="Test search" maxlength="200" aria-label="Test search">
+            <button id="test" type="button" class="secondary">Run test</button>
+          </div>
+          <p id="test-status" class="small" role="status"></p>
+          <ol id="test-results" class="test-results"></ol>
+        </fieldset>
+        <div class="actions">
+          <button type="submit">Apply</button>
+          <button id="cancel" type="button" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

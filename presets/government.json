@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "name": "Government",
+  "description": "Official services, regulation and policy research for internal staff use.",
+  "privacy": {
+    "protectPersonalData": true
+  },
+  "categories": [
+    {
+      "id": "services",
+      "label": "Public services"
+    },
+    {
+      "id": "regulation",
+      "label": "Regulation"
+    },
+    {
+      "id": "research",
+      "label": "Policy research"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    },
+    {
+      "id": "reference",
+      "label": "Reference"
+    }
+  ],
+  "moderation": {
+    "blockedDomains": [],
+    "blockedTerms": []
+  },
+  "sources": [
+    {
+      "id": "gov-uk",
+      "name": "GOV.UK",
+      "category": "services",
+      "type": "json",
+      "access": "open",
+      "weight": 1.2,
+      "domains": [
+        "gov.uk"
+      ],
+      "url": "https://www.gov.uk/api/search.json?q={query}&count={limit}&fields=title&fields=description&fields=link",
+      "results": "results",
+      "fields": {
+        "title": "title",
+        "url": "link",
+        "snippet": "description"
+      }
+    },
+    {
+      "id": "federal-register",
+      "name": "US Federal Register",
+      "category": "regulation",
+      "type": "json",
+      "access": "open",
+      "domains": [
+        "federalregister.gov"
+      ],
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D={query}&per_page={limit}&order=relevance",
+      "results": "results",
+      "fields": {
+        "title": "title",
+        "url": "html_url",
+        "snippet": "abstract"
+      }
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank documents",
+      "category": "research",
+      "type": "json",
+      "access": "open",
+      "domains": [
+        "documents.worldbank.org"
+      ],
+      "url": "https://search.worldbank.org/api/v3/wds?format=json&qterm={query}&rows={limit}&fl=display_title,url,abstracts",
+      "results": "documents",
+      "fields": {
+        "title": "display_title",
+        "url": "url",
+        "snippet": "abstracts.cdata!"
+      }
+    },
+    {
+      "id": "medlineplus",
+      "name": "MedlinePlus (US National Library of Medicine)",
+      "category": "health",
+      "type": "medlineplus",
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "medlineplus.gov"
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "en.wikipedia.org"
+      ],
+      "api": "https://en.wikipedia.org/w/api.php",
+      "pageUrl": "https://en.wikipedia.org/wiki/{title}",
+      "weight": 0.6
+    },
+    {
+      "id": "fmhy-data",
+      "name": "FMHY picks: world data",
+      "category": "research",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "ourworldindata.org",
+        "atlas.hks.harvard.edu",
+        "datacatalog.worldbank.org"
+      ],
+      "links": [
+        {
+          "url": "https://ourworldindata.org/",
+          "title": "Our World in Data",
+          "description": "Charts and data on global problems.",
+          "keywords": "statistics data world population health climate energy poverty economy"
+        },
+        {
+          "url": "https://atlas.hks.harvard.edu/",
+          "title": "Atlas of Economic Complexity",
+          "description": "Trade and economic growth data from Harvard.",
+          "keywords": "economics trade growth data statistics country"
+        },
+        {
+          "url": "https://datacatalog.worldbank.org/",
+          "title": "World Bank Data Catalog",
+          "description": "Development datasets from the World Bank.",
+          "keywords": "data statistics development economy dataset country"
+        }
+      ]
+    },
+    {
+      "id": "fmhy-research",
+      "name": "FMHY picks: research",
+      "category": "research",
+      "type": "links",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 1.1,
+      "domains": [
+        "pmc.ncbi.nlm.nih.gov",
+        "pubmed.ncbi.nlm.nih.gov",
+        "medrxiv.org",
+        "biorxiv.org",
+        "zenodo.org",
+        "scholar.archive.org",
+        "core.ac.uk",
+        "explore.openaire.eu",
+        "openalex.org",
+        "science.gov",
+        "ideas.repec.org",
+        "retractionwatch.com",
+        "re3data.org",
+        "gbif.org"
+      ],
+      "links": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/",
+          "title": "PubMed Central",
+          "description": "Free full-text archive of biomedical and life science articles.",
+          "keywords": "research papers journal medicine biology biomedical open access"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/",
+          "title": "PubMed",
+          "description": "Index of biomedical literature; abstracts are free, full text varies.",
+          "keywords": "research papers journal medicine biology abstracts"
+        },
+        {
+          "url": "https://www.medrxiv.org/",
+          "title": "medRxiv",
+          "description": "Medical preprints that have not been peer reviewed.",
+          "keywords": "research preprint medicine health papers"
+        },
+        {
+          "url": "https://www.biorxiv.org/",
+          "title": "bioRxiv",
+          "description": "Biology preprints that have not been peer reviewed.",
+          "keywords": "research preprint biology papers"
+        },
+        {
+          "url": "https://zenodo.org/",
+          "title": "Zenodo",
+          "description": "Open repository for research papers, data and software, hosted by CERN.",
+          "keywords": "research papers data software repository open"
+        },
+        {
+          "url": "https://scholar.archive.org/",
+          "title": "Internet Archive Scholar",
+          "description": "Search of preserved scholarly papers.",
+          "keywords": "research papers scholarly archive journal"
+        },
+        {
+          "url": "https://core.ac.uk/",
+          "title": "CORE",
+          "description": "Aggregator of open access research papers.",
+          "keywords": "research papers open access repository"
+        },
+        {
+          "url": "https://explore.openaire.eu/",
+          "title": "OpenAIRE Explore",
+          "description": "European open research graph.",
+          "keywords": "research papers europe open access funding"
+        },
+        {
+          "url": "https://openalex.org/",
+          "title": "OpenAlex",
+          "description": "Open catalogue of scholarly works.",
+          "keywords": "research papers citations scholarly catalogue"
+        },
+        {
+          "url": "https://www.science.gov/",
+          "title": "Science.gov",
+          "description": "Search across US federal science agencies.",
+          "keywords": "research science government federal reports papers"
+        },
+        {
+          "url": "https://ideas.repec.org/",
+          "title": "IDEAS / RePEc",
+          "description": "Economics research bibliography.",
+          "keywords": "research economics papers finance policy"
+        },
+        {
+          "url": "https://retractionwatch.com/",
+          "title": "Retraction Watch",
+          "description": "Reporting on retracted research.",
+          "keywords": "research integrity retraction misconduct journal"
+        },
+        {
+          "url": "https://www.re3data.org/",
+          "title": "re3data",
+          "description": "Registry of research data repositories.",
+          "keywords": "research data repository registry dataset"
+        },
+        {
+          "url": "https://www.gbif.org/",
+          "title": "GBIF",
+          "description": "Open biodiversity data.",
+          "keywords": "research biodiversity species data biology environment"
+        }
+      ]
+    },
+    {
+      "id": "standards-links",
+      "name": "Standards and statistics (hand-picked)",
+      "category": "regulation",
+      "type": "links",
+      "access": "open",
+      "weight": 1.2,
+      "domains": [
+        "nist.gov",
+        "csrc.nist.gov",
+        "eur-lex.europa.eu",
+        "data.un.org"
+      ],
+      "links": [
+        {
+          "url": "https://www.nist.gov/cyberframework",
+          "title": "NIST Cybersecurity Framework",
+          "description": "Guidance for managing cybersecurity risk.",
+          "keywords": "security cyber risk framework standard"
+        },
+        {
+          "url": "https://csrc.nist.gov/publications",
+          "title": "NIST Computer Security Resource Center",
+          "description": "Security and privacy standards, including the SP 800 series.",
+          "keywords": "security privacy standard 800-53 controls encryption"
+        },
+        {
+          "url": "https://eur-lex.europa.eu/",
+          "title": "EUR-Lex",
+          "description": "Official database of European Union law.",
+          "keywords": "law regulation directive gdpr europe legislation"
+        },
+        {
+          "url": "https://data.un.org/",
+          "title": "UNdata",
+          "description": "United Nations statistical databases.",
+          "keywords": "statistics data population economy"
+        }
+      ]
+    },
+    {
+      "id": "approved-sites",
+      "name": "Internal and agency websites (needs web provider)",
+      "category": "services",
+      "type": "web",
+      "enabled": false,
+      "access": "mixed",
+      "domains": [
+        "usa.gov",
+        "canada.ca"
+      ]
+    }
+  ]
+}

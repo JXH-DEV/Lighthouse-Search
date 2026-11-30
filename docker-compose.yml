@@ -1,0 +1,19 @@
+services:
+  search:
+    build: .
+    restart: unless-stopped
+    # Reachable from this machine only. For other devices, put a TLS reverse proxy or Tailscale in front,
+    # or change to "8080:8080" on a trusted network after setting ACCESS_TOKEN.
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - policy_data:/app/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  policy_data:
