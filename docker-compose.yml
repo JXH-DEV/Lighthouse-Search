@@ -1,17 +1,34 @@
 services:
-  search:
+  app:
     build: .
     restart: unless-stopped
-    # Reachable from this machine only. For other devices, put a TLS reverse proxy or Tailscale in front,
-    # or change to "8080:8080" on a trusted network after setting ACCESS_TOKEN.
+    # Only this machine can reach it. To serve other people, put an HTTPS reverse proxy in front.
     ports:
       - "127.0.0.1:8080:8080"
     env_file:
       - .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      SEARXNG_URL: http://searxng:8080
     volumes:
       - policy_data:/app/data
+    depends_on:
+      - searxng
     read_only: true
     cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  searxng:
+    image: searxng/searxng:2026.12.11-810901eb5
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?set SEARXNG_SECRET in .env}
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
     security_opt:
       - no-new-privileges:true
 

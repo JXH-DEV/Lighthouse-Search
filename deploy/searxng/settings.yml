@@ -1,0 +1,36 @@
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - brave
+      - bing
+
+# Brave and Bing are off by default in SearXNG, so switch them on here.
+engines:
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false
+
+general:
+  instance_name: Lighthouse Search
+  enable_metrics: false
+
+search:
+  safe_search: 2
+  autocomplete: ""
+  formats:
+    - html
+    - json
+
+server:
+  # replaced by SEARXNG_SECRET
+  secret_key: "change-me"
+  limiter: false
+  image_proxy: false
+
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 5.0
