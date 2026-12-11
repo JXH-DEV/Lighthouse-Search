@@ -14,6 +14,16 @@ const DOMAIN = /^(localhost|(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z0-
 // the only env vars a source may send, so it can't leak ADMIN_TOKEN
 const SECRET_ENV = /^SOURCE_SECRET_[A-Z0-9_]{1,60}$/;
 
+// a test for text written in a Unicode script such as Arabic or Latin, or null if there is no such script
+export function scriptTest(name) {
+  if (typeof name !== 'string' || !/^[A-Z][a-z]{2,20}$/.test(name)) return null;
+  try {
+    return new RegExp(`\\p{Script=${name}}`, 'u');
+  } catch {
+    return null;
+  }
+}
+
 export class PolicyError extends Error {
   constructor(problems) {
     super(problems.join('; '));
@@ -110,6 +120,12 @@ export function validatePolicy(input) {
     if (typeof out.weight !== 'number' || !(out.weight >= 0.1 && out.weight <= 5)) problems.push(`${where} weight must be between 0.1 and 5`);
     if (!out.domains.length) problems.push(`${where} needs at least one allowed domain`);
 
+    const scripts = list(s.scripts, `${where} scripts`, 5).map(name => {
+      if (!scriptTest(name)) problems.push(`${where} scripts: "${String(name).slice(0, 30)}" is not a script name such as Arabic or Latin`);
+      return name;
+    });
+    if (scripts.length) out.scripts = scripts;
+
     if (s.authEnv) {
       if (!SECRET_ENV.test(s.authEnv)) problems.push(`${where} authEnv must be an environment variable name starting with SOURCE_SECRET_`);
       out.authEnv = s.authEnv;
@@ -159,6 +175,8 @@ export function validatePolicy(input) {
     version: 1,
     name: text(input.name, 'name', 80),
     description: text(input.description, 'description', 300, false),
+    disclaimer: text(input.disclaimer, 'disclaimer', 400, false),
+    examples: list(input.examples, 'examples', 6).map((e, i) => text(e, `examples[${i}]`, 60)).filter(Boolean),
     categories,
     privacy: { protectPersonalData: input.privacy?.protectPersonalData !== false },
     moderation: {

@@ -5,7 +5,7 @@ import { decodeEntities, hostMatches, plainText, words } from './text.js';
 const MAX_BYTES = 3_000_000;
 const MAX_ITEMS = 50;
 const MAX_BLOCK = 100_000;
-const USER_AGENT = 'CuratedSearch/1.0 (+self-hosted metasearch)';
+const USER_AGENT = 'LighthouseSearch/1.0 (+self-hosted metasearch)';
 
 export class SourceError extends Error {}
 
@@ -195,12 +195,12 @@ async function searchWeb(source, query, limit, options, env) {
   const chunks = [];
   // search engines limit query length
   for (let i = 0; i < source.domains.length; i += WEB_CHUNK) chunks.push(source.domains.slice(i, i + WEB_CHUNK));
-  const pages = await Promise.all(chunks.map(async domains => {
+  const settled = await Promise.allSettled(chunks.map(async domains => {
     const scoped = `${query} (${domains.map(d => `site:${d}`).join(' OR ')})`;
     if (provider === 'searxng') {
       const url = new URL('search', env.SEARXNG_URL.replace(/\/?$/, '/'));
       const form = new URLSearchParams({ q: scoped, format: 'json', safesearch: '2' });
-      const data = await fetchJson(url, { ...options, domains: [], form });
+      const data = await fetchJson(url, { ...options, headers: {}, domains: [], form });
       return (data.results ?? []).map(r => ({ title: r.title, url: r.url, snippet: r.content }));
     }
     const url = new URL('https://api.search.brave.com/res/v1/web/search');
@@ -208,6 +208,9 @@ async function searchWeb(source, query, limit, options, env) {
     const data = await fetchJson(url, { ...options, domains: [], headers: { 'x-subscription-token': env.BRAVE_API_KEY } });
     return (data.web?.results ?? []).map(r => ({ title: r.title, url: r.url, snippet: r.description }));
   }));
+  // one failing group of domains shouldn't hide what the others found
+  const pages = settled.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if (!pages.length) throw settled[0].reason;
   // interleave, so the first group of domains doesn't take all the top spots
   const longest = Math.max(0, ...pages.map(p => p.length));
   return Array.from({ length: longest }, (_, i) => pages.map(p => p[i]).filter(Boolean)).flat();
@@ -254,7 +257,7 @@ export async function runAdapter(source, query, { limit, signal, env, fetchImpl 
       return items.map(item => {
         const link = source.fields.url;
         // a plain path is used as is, but a template encodes each value
-        const url = field(item, link, v => encodeURIComponent(v).replace(/%2F/g, '/'));
+        const url = field(item, link, v => encodeURIComponent(v).replace(/%2F/g, '/').replace(/%3A/g, ':'));
         return {
           title: field(item, source.fields.title),
           url: resolveUrl(url, requestUrl),

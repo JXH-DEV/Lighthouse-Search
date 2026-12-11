@@ -15,9 +15,9 @@ const policy = (sources, moderation) => validatePolicy({ name: 'P', categories: 
 const reply = items => async () => Response.json({ items });
 const item = (u, t = 'Title', s = '') => ({ u, t, s });
 
-test('all three starter lists load', () => {
+test('all the starter lists load', () => {
   const profiles = loadProfiles();
-  assert.deepEqual(Object.keys(profiles), ['university', 'family', 'government']);
+  assert.deepEqual(Object.keys(profiles), ['islamic-academic', 'islamic-family', 'university', 'family', 'government']);
 });
 
 test('tidies up typed domains, and won\'t take something like "com"', () => {

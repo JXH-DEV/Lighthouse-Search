@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Search only the sources you have approved.">
   <meta name="color-scheme" content="light dark">
-  <title>Curated Search</title>
+  <title>Lighthouse Search</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" type="module"></script>
@@ -13,7 +13,7 @@
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
-    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Curated Search</a>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Lighthouse Search</a>
     <nav>
       <label id="profile-wrap" hidden>Demo profile <select id="profile"></select></label>
       <a href="admin.html">Manage sources</a>
@@ -72,8 +72,9 @@
   </main>
 
   <footer class="muted small">
-    <p>Curated Search adds no ads or analytics and does not save search history. Outside private mode, your search words may be sent to live sources, and the hosting provider may keep its own logs.</p>
+    <p>Lighthouse Search adds no ads or analytics and does not save search history. Outside private mode, your search words may be sent to live sources, and the hosting provider may keep its own logs.</p>
     <p>Sources are approved by an administrator. Individual pages are not reviewed.</p>
+    <p id="disclaimer" hidden></p>
   </footer>
   <noscript><p class="notice">This page needs JavaScript to search.</p></noscript>
 </body>

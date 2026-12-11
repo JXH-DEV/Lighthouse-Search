@@ -109,6 +109,9 @@ function fillForm() {
   const { policy } = state;
   $('policy-name').value = policy.name;
   $('policy-description').value = policy.description;
+  $('policy-disclaimer').value = policy.disclaimer ?? '';
+  $('examples').value = (policy.examples ?? []).join('
+');
   $('categories').value = policy.categories.map(c => `${c.id} | ${c.label}`).join('\n');
   $('blocked-domains').value = policy.moderation.blockedDomains.join('\n');
   $('blocked-terms').value = policy.moderation.blockedTerms.join('\n');
@@ -123,6 +126,8 @@ function readForm() {
   Object.assign(state.policy, {
     name: $('policy-name').value,
     description: $('policy-description').value,
+    disclaimer: $('policy-disclaimer').value,
+    examples: lines($('examples').value),
     categories: lines($('categories').value).map(line => {
       const [id, ...label] = line.split('|');
       return { id: id.trim(), label: label.join('|').trim() || id.trim() };
@@ -191,6 +196,7 @@ function sourceFields(source) {
       field('category', 'Category', select(categories, source.category in categories ? source.category : Object.keys(categories)[0])),
       field('access', 'Access', select({ open: 'Open', mixed: 'Partly paywalled', restricted: 'Restricted' }, source.access ?? 'open')),
       field('weight', 'Ranking weight', el('input', { type: 'number', min: 0.1, max: 5, step: 0.1, value: source.weight ?? 1 }), '1 is normal. Higher ranks this source higher.')),
+    field('scripts', 'Only for searches written in (optional)', el('input', { type: 'text', value: (source.scripts ?? []).join(', '), spellcheck: false }), 'Script names such as Arabic or Latin, separated by commas. Leave empty to search for everything.'),
     field('domains', 'Allowed domains', Object.assign(el('textarea', { rows: 3, spellcheck: false }), { value: (source.domains ?? []).join('\n') }), 'One per line. Results from anywhere else are discarded. Subdomains are included.'),
     ...typeFields,
     ['json', 'feed', 'mediawiki', 'wordpress'].includes(source.type)
@@ -218,6 +224,8 @@ function readSource() {
       source.fields = { ...source.fields, [key.slice(7)]: data[key].trim() };
     } else source[key] = data[key].trim();
   }
+  const scripts = (data.scripts ?? '').split(',').map(name => name.trim()).filter(Boolean);
+  if (scripts.length) source.scripts = scripts;
   if (data.authEnv?.trim()) source.authEnv = data.authEnv.trim();
   return source;
 }

@@ -14,7 +14,7 @@ const PUBLIC = join(ROOT, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
 
 export function createApp({ env = process.env, demo = false } = {}) {
-  const preset = env.POLICY_PRESET || 'university';
+  const preset = env.POLICY_PRESET || 'islamic-academic';
   const api = createApi({
     env,
     ...(demo
@@ -43,8 +43,11 @@ export function createApp({ env = process.env, demo = false } = {}) {
       // glue the strings together: resolving against a base would read "//host/x" as another host
       const url = new URL(`http://localhost${req.url.startsWith('/') ? req.url : '/'}`);
       if (!url.pathname.startsWith('/api/')) return await serveStatic(url.pathname, req.method, res);
-      // anyone can fake X-Forwarded-For, so only trust it behind our own proxy (which adds the last entry)
-      const ip = (env.TRUST_PROXY === '1' && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
+      // Anyone can fake X-Forwarded-For. TRUST_PROXY is how many proxies of ours sit in front,
+      // and each one adds an entry, so the client is that many entries from the end.
+      const hops = Number(env.TRUST_PROXY) || 0;
+      const forwarded = req.headers['x-forwarded-for']?.split(',').map(entry => entry.trim());
+      const ip = (hops > 0 && forwarded?.at(-hops)) || req.socket.remoteAddress;
       const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
       const request = new Request(url, {
         method: req.method,
@@ -71,7 +74,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   // localhost only unless HOST says otherwise (the Docker image sets 0.0.0.0)
   const host = process.env.HOST || '127.0.0.1';
   createApp({ demo }).listen(port, host, () => {
-    console.log(`Curated Search${demo ? ' (demo mode)' : ''} on http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`);
+    console.log(`Lighthouse Search${demo ? ' (demo mode)' : ''} on http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`);
     if (!demo && !((process.env.ADMIN_TOKEN?.length ?? 0) >= 16)) console.log('Admin console is disabled: set ADMIN_TOKEN (16+ characters).');
     if (!demo && !process.env.ACCESS_TOKEN && host !== '127.0.0.1') console.log('Warning: no ACCESS_TOKEN set, anyone who can reach this port can search.');
   });

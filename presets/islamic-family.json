@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "name": "Islamic Family",
+  "description": "A short list of trusted Islamic and learning sources for children and parents, chosen by a parent or school.",
+  "disclaimer": "Lighthouse Search links to third-party sources and filters by word lists, which are never perfect. Please supervise younger children, and ask a qualified scholar for religious rulings.",
+  "examples": [
+    "prophets",
+    "ramadan",
+    "how to pray",
+    "planets",
+    "سورة الإخلاص"
+  ],
+  "privacy": {
+    "protectPersonalData": true
+  },
+  "categories": [
+    {
+      "id": "islam",
+      "label": "Islam"
+    },
+    {
+      "id": "learning",
+      "label": "Learning"
+    },
+    {
+      "id": "reference",
+      "label": "Encyclopedias"
+    },
+    {
+      "id": "health",
+      "label": "Health"
+    }
+  ],
+  "moderation": {
+    "blockedDomains": [],
+    "blockedTerms": [
+      "porn*",
+      "sex*",
+      "nude*",
+      "nudity",
+      "erotic*",
+      "xxx",
+      "casino*",
+      "gambl*",
+      "betting",
+      "gore",
+      "cocaine",
+      "heroin",
+      "suicide",
+      "self harm",
+      "اباحي*",
+      "عاري*",
+      "قمار"
+    ]
+  },
+  "sources": [
+    {
+      "id": "quran-com",
+      "name": "Quran.com (verses)",
+      "category": "islam",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.2,
+      "domains": [
+        "quran.com"
+      ],
+      "url": "https://api.quran.com/api/v4/search?q={query}&size={limit}&language=en",
+      "results": "search.results",
+      "fields": {
+        "title": "Quran {verse_key}",
+        "url": "https://quran.com/{verse_key}",
+        "snippet": "translations.0.text"
+      }
+    },
+    {
+      "id": "islam-directory",
+      "name": "Islam for families directory",
+      "category": "islam",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.4,
+      "domains": [
+        "learningroots.com",
+        "quran.com",
+        "hadeethenc.com",
+        "seekersguidance.org"
+      ],
+      "links": [
+        {
+          "url": "https://www.learningroots.com/",
+          "title": "Learning Roots",
+          "description": "Islamic learning resources and activities for children and families.",
+          "keywords": "islam kids children learning prophets stories ramadan activities lessons"
+        },
+        {
+          "url": "https://quran.com/",
+          "title": "Quran.com",
+          "description": "Read and listen to the Quran with translations.",
+          "keywords": "quran koran surah ayah recitation translation verses"
+        },
+        {
+          "url": "https://hadeethenc.com/",
+          "title": "Hadeeth Encyclopedia",
+          "description": "Short authentic hadith with simple explanations in many languages.",
+          "keywords": "hadith sayings prophet muhammad manners character explanation"
+        },
+        {
+          "url": "https://seekersguidance.org/",
+          "title": "SeekersGuidance",
+          "description": "Questions and answers on faith and daily life from traditional teachers, for parents.",
+          "keywords": "parents faith worship prayer fasting ramadan questions answers family"
+        }
+      ]
+    },
+    {
+      "id": "simple-wikipedia",
+      "name": "Simple English Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "domains": [
+        "simple.wikipedia.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "api": "https://simple.wikipedia.org/w/api.php",
+      "pageUrl": "https://simple.wikipedia.org/wiki/{title}",
+      "weight": 1.2
+    },
+    {
+      "id": "vikidia",
+      "name": "Vikidia (written for children)",
+      "category": "reference",
+      "type": "mediawiki",
+      "access": "open",
+      "weight": 1.5,
+      "domains": [
+        "en.vikidia.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "api": "https://en.vikidia.org/w/api.php",
+      "pageUrl": "https://en.vikidia.org/wiki/{title}"
+    },
+    {
+      "id": "fmhy-kids",
+      "name": "FMHY picks: learning for children",
+      "category": "learning",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.1,
+      "domains": [
+        "phet.colorado.edu",
+        "kidshealth.org",
+        "nandgame.com",
+        "onezoom.org",
+        "ptable.com",
+        "science.nasa.gov",
+        "mission-us.org",
+        "khanacademy.org"
+      ],
+      "links": [
+        {
+          "url": "https://phet.colorado.edu/",
+          "title": "PhET Interactive Simulations",
+          "description": "Play with science and maths simulations.",
+          "keywords": "science maths physics chemistry biology energy electricity forces gravity atoms games"
+        },
+        {
+          "url": "https://www.kidshealth.org/",
+          "title": "KidsHealth",
+          "description": "Health information written for children, teens and parents.",
+          "keywords": "health body food sleep feelings doctor kids"
+        },
+        {
+          "url": "https://nandgame.com/",
+          "title": "NandGame",
+          "description": "A puzzle game about how computers are built.",
+          "keywords": "computer coding logic puzzle game"
+        },
+        {
+          "url": "https://www.onezoom.org/",
+          "title": "OneZoom Tree of Life",
+          "description": "Explore how animals and plants are related.",
+          "keywords": "animals plants species nature evolution biology"
+        },
+        {
+          "url": "https://ptable.com/",
+          "title": "Ptable: periodic table",
+          "description": "Interactive periodic table.",
+          "keywords": "chemistry elements periodic table science atoms"
+        },
+        {
+          "url": "https://science.nasa.gov/photojournal/",
+          "title": "JPL Photojournal",
+          "description": "Pictures of the planets from NASA.",
+          "keywords": "space planets mars moon jupiter saturn solar system pictures astronomy"
+        },
+        {
+          "url": "https://science.nasa.gov/earth/earth-observatory/",
+          "title": "NASA Earth Observatory",
+          "description": "Pictures of Earth from space, with explanations.",
+          "keywords": "earth space volcano weather ocean geography pictures"
+        },
+        {
+          "url": "https://www.mission-us.org/",
+          "title": "Mission US",
+          "description": "American history learning games.",
+          "keywords": "history games america learning"
+        },
+        {
+          "url": "https://www.khanacademy.org/science/health-and-medicine",
+          "title": "Khan Academy: health and medicine",
+          "description": "Free lessons about the human body.",
+          "keywords": "lessons body health science biology"
+        }
+      ]
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "category": "learning",
+      "type": "wordpress",
+      "access": "open",
+      "domains": [
+        "nasa.gov"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "site": "https://www.nasa.gov"
+    },
+    {
+      "id": "medlineplus",
+      "name": "MedlinePlus (US National Library of Medicine)",
+      "category": "health",
+      "type": "medlineplus",
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "medlineplus.gov"
+      ],
+      "scripts": [
+        "Latin"
+      ]
+    },
+    {
+      "id": "web-family",
+      "name": "Approved family sites (web search)",
+      "category": "islam",
+      "type": "web",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "learningroots.com",
+        "quran.com",
+        "hadeethenc.com",
+        "seekersguidance.org",
+        "kidshealth.org",
+        "khanacademy.org"
+      ]
+    }
+  ]
+}

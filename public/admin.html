@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex">
-  <title>Manage sources · Curated Search</title>
+  <title>Manage sources · Lighthouse Search</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="admin.js" type="module"></script>
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Curated Search</a>
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="24" height="24"> Lighthouse Search</a>
     <nav>
       <label id="profile-wrap" hidden>Demo profile <select id="profile"></select></label>
       <button id="sign-out" type="button" class="link" hidden>Sign out</button>
@@ -61,6 +61,11 @@
         <h2>Identity and categories</h2>
         <label class="field">List name <input id="policy-name" type="text" maxlength="80"></label>
         <label class="field">Description shown to searchers <input id="policy-description" type="text" maxlength="300"></label>
+        <label class="field">Notice shown in the page footer <input id="policy-disclaimer" type="text" maxlength="400"></label>
+        <label class="field">Example searches
+          <textarea id="examples" rows="3" spellcheck="false"></textarea>
+          <small>Up to six, one per line. They appear under the search box.</small>
+        </label>
         <label class="field">Categories
           <textarea id="categories" rows="6" spellcheck="false"></textarea>
           <small>One per line as <code>id | Label</code>.</small>

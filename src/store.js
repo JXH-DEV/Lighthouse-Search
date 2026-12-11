@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { validatePolicy } from './policy.js';
 
@@ -16,8 +17,12 @@ export function fileStore(file, seedFile) {
     async save(policy) {
       await mkdir(dirname(file), { recursive: true });
       // write then rename, so a crash can't leave half a file
-      await writeFile(`${file}.tmp`, `${JSON.stringify(policy, null, 2)}\n`, { mode: 0o600 });
-      await rename(`${file}.tmp`, file);
+      const temp = `${file}.${randomBytes(4).toString('hex')}.tmp`;
+      await writeFile(temp, `${JSON.stringify(policy, null, 2)}\n`, { mode: 0o600 });
+      await rename(temp, file).catch(async error => {
+        await rm(temp, { force: true });
+        throw error;
+      });
     },
   };
 }

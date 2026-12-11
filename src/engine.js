@@ -1,4 +1,5 @@
 import { SourceError, cleanResult, queryTerms, runAdapter, webProvider } from './adapters.js';
+import { scriptTest } from './policy.js';
 import { detectPersonalData, stripTracking } from './privacy.js';
 import { hostMatches, termMatcher, words } from './text.js';
 
@@ -6,11 +7,16 @@ export const MAX_QUERY = 200;
 const PER_SOURCE = 10;
 const MAX_RESULTS = 60;
 const CACHE_TTL = 5 * 60_000;
+// web sources depend on search engines that throttle, so their answers are kept longer
+const WEB_CACHE_TTL = 30 * 60_000;
 const CACHE_MAX = 300;
 const BREAKER_FAILURES = 2;
 const BREAKER_PAUSE = 60_000;
-// also checked on blocked searches, so the helpline note still shows. English only.
-const isCrisisQuery = termMatcher(['suicide', 'suicidal', 'self harm', 'kill myself', 'killing myself', 'end my life', 'want to die', 'hurt myself', 'cutting myself']);
+// also checked on blocked searches, so the helpline note still shows
+const isCrisisQuery = termMatcher([
+  'suicide', 'suicidal', 'self harm', 'kill myself', 'killing myself', 'end my life', 'want to die', 'hurt myself', 'cutting myself',
+  'انتحار', 'اريد ان اموت', 'انهي حياتي', 'اقتل نفسي',
+]);
 
 export function canonicalKey(url) {
   const u = stripTracking(url);
@@ -27,19 +33,23 @@ export function allowedUrl(value, domains, blockedDomains) {
   return hostMatches(host, domains) && !hostMatches(host, blockedDomains) ? url : null;
 }
 
+// a source with scripts is only searched when the query has letters from one of them
+const usesScript = (source, query) => !source.scripts || source.scripts.some(name => scriptTest(name)?.test(query));
+
 export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date.now } = {}) {
   // memory only, queries never go to disk
   const cache = new Map();
   // pause sources that keep failing, so they don't slow down every search
   const failures = new Map();
 
-  async function querySource(source, query) {
+  async function querySource(source, query, fresh) {
     const definition = JSON.stringify(source);
-    const key = JSON.stringify([definition, query]);
-    const cached = cache.get(key);
-    if (cached && now() - cached.at < CACHE_TTL) return cached.items;
+    // case and spacing don't change what sources return, so they share a cache entry
+    const key = JSON.stringify([definition, query.toLowerCase()]);
+    const cached = !fresh && cache.get(key);
+    if (cached && now() - cached.at < (source.type === 'web' ? WEB_CACHE_TTL : CACHE_TTL)) return cached.items;
     const health = failures.get(definition);
-    if (health && health.count >= BREAKER_FAILURES && now() - health.at < BREAKER_PAUSE) return null;
+    if (!fresh && health && health.count >= BREAKER_FAILURES && now() - health.at < BREAKER_PAUSE) return null;
     const signal = AbortSignal.timeout(timeoutMs);
     let items;
     try {
@@ -49,14 +59,17 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       throw error;
     }
     failures.delete(definition);
+    // search engines behind a web source often answer empty when they are throttling, so that isn't kept
+    if (fresh || (source.type === 'web' && !items.length)) return items;
     cache.delete(key);
     cache.set(key, { at: now(), items });
     if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
     return items;
   }
 
-  // Anything the searcher passes in can only narrow what the policy allows.
-  async function search(policy, { query, category = 'all', openOnly = false, privateMode = false, exclude = [], blockedDomains = [], blockedTerms = [] }) {
+  // Anything the searcher passes in can only narrow what the policy allows. Admin tests
+  // set fresh (skip the cache) and detailed (show why a source failed).
+  async function search(policy, { query, category = 'all', openOnly = false, privateMode = false, exclude = [], blockedDomains = [], blockedTerms = [], fresh = false, detailed = false }) {
     const started = Date.now();
     const blockedHosts = [...policy.moderation.blockedDomains, ...blockedDomains];
     const isBlockedText = termMatcher([...policy.moderation.blockedTerms, ...blockedTerms]);
@@ -67,7 +80,7 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
 
     const excluded = new Set(exclude);
     const eligible = policy.sources.filter(s =>
-      s.enabled && !excluded.has(s.id) &&
+      s.enabled && !excluded.has(s.id) && usesScript(s, query) &&
       (category === 'all' || s.category === category) &&
       (!openOnly || s.access === 'open') &&
       // hide web sources when there's no provider to run them
@@ -84,7 +97,7 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       const begun = Date.now();
       const report = { id: source.id, name: source.name, status: 'ok', count: 0 };
       try {
-        const items = await querySource(source, query);
+        const items = await querySource(source, query, fresh);
         if (!items) {
           report.status = 'paused';
           report.error = 'skipped briefly after repeated failures';
@@ -131,8 +144,8 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       } catch (error) {
         const timedOut = error.name === 'TimeoutError' || error.name === 'AbortError';
         report.status = timedOut ? 'timeout' : 'error';
-        // raw network errors can leak internal addresses, so only show our own messages
-        report.error = timedOut ? 'timed out' : error instanceof SourceError ? error.message : 'could not reach source';
+        // raw errors can leak internal addresses and upstream details, so searchers get a short label
+        report.error = timedOut ? 'timed out' : !(error instanceof SourceError) ? 'could not reach source' : detailed ? error.message : 'source unavailable';
       }
       report.ms = Date.now() - begun;
       return report;

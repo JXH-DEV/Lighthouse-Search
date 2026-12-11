@@ -2,6 +2,11 @@
   "version": 1,
   "name": "Family",
   "description": "A short list of age-appropriate reference and learning sources, chosen by a parent or school.",
+  "examples": [
+    "planets",
+    "volcano",
+    "how do bees make honey"
+  ],
   "privacy": {
     "protectPersonalData": true
   },

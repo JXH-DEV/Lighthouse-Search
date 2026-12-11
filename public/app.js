@@ -2,11 +2,6 @@ import { api, el, plural, storage } from './common.js';
 
 const $ = id => document.getElementById(id);
 const PAGE = 15;
-const EXAMPLES = {
-  university: ['photosynthesis', 'fetch api', 'calculus textbook'],
-  family: ['planets', 'volcano', 'how do bees make honey'],
-  government: ['passport renewal', 'data privacy', 'cybersecurity framework'],
-};
 const ACCESS = { open: 'Open access', mixed: 'Some content may be paywalled', restricted: 'Mostly paywalled or sign-in' };
 
 const state = { config: null, query: '', category: 'all', openOnly: false, privateMode: storage.get('private', false), profile: '', results: [], shown: 0, inFlight: null };
@@ -57,7 +52,10 @@ async function loadConfig() {
 function renderConfig() {
   const { config } = state;
   $('tagline').textContent = config.description || `Every result comes from a source approved in the ${config.name} list.`;
-  document.title = `${config.name} · Curated Search`;
+  document.title = `${config.name} · Lighthouse Search`;
+
+  $('disclaimer').textContent = config.disclaimer;
+  $('disclaimer').hidden = !config.disclaimer;
 
   $('profile-wrap').hidden = !config.demo;
   if (config.demo) {
@@ -78,7 +76,7 @@ function renderConfig() {
   $('private-mode').checked = state.privateMode;
   renderSources();
 
-  const examples = (config.demo && EXAMPLES[state.profile]) || [];
+  const examples = config.examples;
   $('examples').replaceChildren(...(examples.length ? [el('span', { className: 'muted small', textContent: 'Try:' })] : []),
     ...examples.map(text => el('button', { type: 'button', className: 'link', textContent: text, onclick: () => { $('q').value = text; submit(); } })));
   renderNotice();
@@ -248,8 +246,8 @@ function resultItem(result) {
   const category = state.config.categories.find(c => c.id === result.category)?.label ?? result.category;
   return el('li', { className: 'result' },
     el('p', { className: 'small' }, el('strong', { textContent: result.domain }), el('span', { className: 'muted', textContent: ` · ${result.sources.join(', ')}` })),
-    el('h2', {}, el('a', { href: result.url, rel: 'noopener noreferrer' }, ...highlight(result.title))),
-    result.snippet && el('p', {}, ...highlight(result.snippet)),
+    el('h2', { dir: 'auto' }, el('a', { href: result.url, rel: 'noopener noreferrer' }, ...highlight(result.title))),
+    result.snippet && el('p', { dir: 'auto' }, ...highlight(result.snippet)),
     el('p', { className: 'tags small' },
       el('span', { className: 'tag', textContent: category }),
       el('span', { className: `tag access-${result.access}`, textContent: ACCESS[result.access] })));

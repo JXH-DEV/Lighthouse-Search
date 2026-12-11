@@ -2,6 +2,11 @@
   "version": 1,
   "name": "Government",
   "description": "Official services, regulation and policy research for internal staff use.",
+  "examples": [
+    "passport renewal",
+    "data privacy",
+    "cybersecurity framework"
+  ],
   "privacy": {
     "protectPersonalData": true
   },

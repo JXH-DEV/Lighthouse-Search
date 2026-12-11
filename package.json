@@ -1,9 +1,9 @@
 {
-  "name": "curated-search",
+  "name": "lighthouse-search",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Moderated metasearch over sources you approve.",
+  "description": "Moderated metasearch over sources an administrator approves, with Islamic academic and family editions.",
   "type": "module",
   "engines": { "node": ">=20.10" },
   "scripts": {

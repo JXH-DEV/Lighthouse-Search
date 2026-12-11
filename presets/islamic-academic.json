@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "name": "Islamic Academic",
+  "description": "Search the Quran, hadith, fiqh, Islamic history and scholarly research across sources approved for study.",
+  "examples": [
+    "zakat",
+    "الرحمة",
+    "tafsir al-tabari",
+    "waqf",
+    "hadith of intentions"
+  ],
+  "disclaimer": "Lighthouse Search links to third-party sources and does not give religious rulings. For a ruling on your own situation, ask a qualified scholar. The sources listed here differ in approach and do not all follow the same school of thought.",
+  "privacy": {
+    "protectPersonalData": true
+  },
+  "categories": [
+    {
+      "id": "quran",
+      "label": "Quran and Tafsir"
+    },
+    {
+      "id": "hadith",
+      "label": "Hadith"
+    },
+    {
+      "id": "fiqh",
+      "label": "Fiqh and Fatwa"
+    },
+    {
+      "id": "research",
+      "label": "Research"
+    },
+    {
+      "id": "books",
+      "label": "Books and Texts"
+    },
+    {
+      "id": "reference",
+      "label": "Reference"
+    }
+  ],
+  "moderation": {
+    "blockedDomains": [],
+    "blockedTerms": []
+  },
+  "sources": [
+    {
+      "id": "quran-com",
+      "name": "Quran.com (verses)",
+      "category": "quran",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "quran.com"
+      ],
+      "url": "https://api.quran.com/api/v4/search?q={query}&size={limit}&language=en",
+      "results": "search.results",
+      "fields": {
+        "title": "Quran {verse_key}",
+        "url": "https://quran.com/{verse_key}",
+        "snippet": "translations.0.text"
+      }
+    },
+    {
+      "id": "quran-directory",
+      "name": "Quran and tafsir directory",
+      "category": "quran",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "quran.com",
+        "corpus.quran.com",
+        "altafsir.com",
+        "quranx.com",
+        "tafsir.app",
+        "tanzil.net"
+      ],
+      "links": [
+        {
+          "url": "https://quran.com/",
+          "title": "Quran.com",
+          "description": "Read, search and listen to the Quran with many translations and tafsir.",
+          "keywords": "quran koran recitation translation tafsir ayah surah verse القرآن"
+        },
+        {
+          "url": "https://corpus.quran.com/",
+          "title": "Quranic Arabic Corpus",
+          "description": "Word-by-word grammar, syntax and morphology of the Quran.",
+          "keywords": "quran arabic grammar morphology syntax corpus i3rab إعراب نحو"
+        },
+        {
+          "url": "https://www.altafsir.com/",
+          "title": "Altafsir",
+          "description": "A large collection of classical tafsir from the Sunni and other traditions, by the Royal Aal al-Bayt Institute.",
+          "keywords": "tafsir exegesis quran commentary classical تفسير"
+        },
+        {
+          "url": "https://quranx.com/",
+          "title": "Quranx",
+          "description": "Quran verses side by side with several translations and tafsir.",
+          "keywords": "quran translation tafsir parallel verse commentary"
+        },
+        {
+          "url": "https://tafsir.app/",
+          "title": "Tafsir.app",
+          "description": "Browse and compare tafsir works for each verse.",
+          "keywords": "tafsir quran commentary verse exegesis تفسير"
+        },
+        {
+          "url": "https://tanzil.net/",
+          "title": "Tanzil",
+          "description": "Verified Quran text with translations and recitation.",
+          "keywords": "quran text translation uthmani tanzil"
+        }
+      ]
+    },
+    {
+      "id": "hadith-directory",
+      "name": "Hadith directory",
+      "category": "hadith",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "sunnah.com",
+        "hadeethenc.com",
+        "dorar.net"
+      ],
+      "links": [
+        {
+          "url": "https://sunnah.com/",
+          "title": "Sunnah.com",
+          "description": "Hadith collections including Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai and Ibn Majah, with Arabic and English.",
+          "keywords": "hadith sunnah bukhari muslim tirmidhi abu dawud nasai ibn majah riyad salihin nawawi حديث سنة"
+        },
+        {
+          "url": "https://hadeethenc.com/",
+          "title": "Hadeeth Encyclopedia",
+          "description": "Authentic hadith explained in many languages with notes on meaning and benefits.",
+          "keywords": "hadith encyclopedia explanation translation حديث"
+        },
+        {
+          "url": "https://dorar.net/",
+          "title": "Dorar al-Saniyyah",
+          "description": "Arabic hadith search with the ruling of scholars on each narration, and other Islamic encyclopedias.",
+          "keywords": "hadith dorar takhrij authenticity grading sahih daif حديث درر"
+        }
+      ]
+    },
+    {
+      "id": "fiqh-directory",
+      "name": "Fiqh and fatwa directory",
+      "category": "fiqh",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.3,
+      "domains": [
+        "islamweb.net",
+        "dar-alifta.org",
+        "seekersguidance.org",
+        "islamqa.info",
+        "fiqhcouncil.org",
+        "islamhouse.com"
+      ],
+      "links": [
+        {
+          "url": "https://www.islamweb.net/en/",
+          "title": "IslamWeb",
+          "description": "Fatwas, articles and Quran and hadith resources in Arabic and English.",
+          "keywords": "fatwa fiqh islamweb ruling question answer prayer fasting zakat hajj فتوى"
+        },
+        {
+          "url": "https://www.dar-alifta.org/en",
+          "title": "Dar al-Ifta al-Misriyyah",
+          "description": "The official fatwa body of Egypt, with rulings and articles in English and Arabic.",
+          "keywords": "fatwa egypt dar al-ifta ruling fiqh azhar دار الإفتاء"
+        },
+        {
+          "url": "https://seekersguidance.org/",
+          "title": "SeekersGuidance",
+          "description": "Answers on fiqh and spirituality from traditional scholars, plus free online courses.",
+          "keywords": "fiqh fatwa answers hanafi shafii maliki hanbali course ruling"
+        },
+        {
+          "url": "https://islamqa.info/en",
+          "title": "Islam Question and Answer",
+          "description": "Questions and answers on belief, worship and daily life.",
+          "keywords": "fatwa islamqa question answer ruling worship"
+        },
+        {
+          "url": "https://fiqhcouncil.org/",
+          "title": "Fiqh Council of North America",
+          "description": "Statements and rulings on issues facing Muslims in North America.",
+          "keywords": "fiqh council fatwa north america ruling moon sighting zakat"
+        },
+        {
+          "url": "https://islamhouse.com/en/",
+          "title": "IslamHouse",
+          "description": "Books, articles and audio on Islam in many languages.",
+          "keywords": "books articles multilingual translation islamhouse"
+        }
+      ]
+    },
+    {
+      "id": "research-directory",
+      "name": "Research and institutes directory",
+      "category": "research",
+      "type": "links",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 1.3,
+      "domains": [
+        "yaqeeninstitute.org",
+        "ilsp.law.harvard.edu",
+        "oxcis.ac.uk",
+        "iiit.org",
+        "iranicaonline.org",
+        "muslimheritage.com"
+      ],
+      "links": [
+        {
+          "url": "https://yaqeeninstitute.org/",
+          "title": "Yaqeen Institute",
+          "description": "Research papers, articles and podcasts on Islamic thought and contemporary questions.",
+          "keywords": "research papers theology ethics modern questions yaqeen"
+        },
+        {
+          "url": "https://ilsp.law.harvard.edu/",
+          "title": "Islamic Legal Studies Program, Harvard Law School",
+          "description": "Research and publications on Islamic law and its history.",
+          "keywords": "islamic law sharia legal studies research harvard fiqh jurisprudence usul"
+        },
+        {
+          "url": "https://www.oxcis.ac.uk/",
+          "title": "Oxford Centre for Islamic Studies",
+          "description": "A university-affiliated centre for the study of Islam and Muslim societies.",
+          "keywords": "oxford islamic studies research academic university"
+        },
+        {
+          "url": "https://iiit.org/en/home/",
+          "title": "International Institute of Islamic Thought",
+          "description": "Publications on Islamic thought, education and reform.",
+          "keywords": "islamic thought education reform books research iiit"
+        },
+        {
+          "url": "https://www.iranicaonline.org/",
+          "title": "Encyclopaedia Iranica",
+          "description": "A scholarly encyclopedia of Iranian and Persianate history, culture and Islam.",
+          "keywords": "iranica encyclopedia iran persian history sufism literature academic"
+        },
+        {
+          "url": "https://muslimheritage.com/",
+          "title": "Muslim Heritage",
+          "description": "Articles on the history of science and civilisation in the Muslim world.",
+          "keywords": "history science civilisation golden age mathematics medicine astronomy heritage"
+        }
+      ]
+    },
+    {
+      "id": "books-directory",
+      "name": "Books and libraries directory",
+      "category": "books",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "shamela.ws",
+        "archive.org"
+      ],
+      "links": [
+        {
+          "url": "https://shamela.ws/",
+          "title": "Al-Maktaba al-Shamela",
+          "description": "A large Arabic library of classical Islamic books on tafsir, hadith, fiqh, history and language.",
+          "keywords": "arabic library books classical tafsir hadith fiqh history shamela المكتبة الشاملة كتب"
+        },
+        {
+          "url": "https://archive.org/",
+          "title": "Internet Archive",
+          "description": "Digitised books and manuscripts you can read online, including many Islamic texts.",
+          "keywords": "books manuscripts digitised library archive"
+        }
+      ]
+    },
+    {
+      "id": "reference-directory",
+      "name": "Arabic reference directory",
+      "category": "reference",
+      "type": "links",
+      "enabled": true,
+      "access": "open",
+      "weight": 0.9,
+      "domains": [
+        "alukah.net"
+      ],
+      "links": [
+        {
+          "url": "https://www.alukah.net/",
+          "title": "Alukah",
+          "description": "Arabic articles and studies on Sharia, language and culture.",
+          "keywords": "arabic articles studies sharia الألوكة"
+        }
+      ]
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref (journal articles)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 0.8,
+      "domains": [
+        "doi.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "url": "https://api.crossref.org/works?query.bibliographic={query}%20islam&rows={limit}&select=title,URL,container-title",
+      "results": "message.items",
+      "fields": {
+        "title": "title",
+        "url": "URL",
+        "snippet": "container-title"
+      }
+    },
+    {
+      "id": "crossref-ar",
+      "name": "Crossref (Arabic journal articles)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 0.8,
+      "domains": [
+        "doi.org"
+      ],
+      "scripts": [
+        "Arabic"
+      ],
+      "url": "https://api.crossref.org/works?query.bibliographic={query}%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85&rows={limit}&select=title,URL,container-title",
+      "results": "message.items",
+      "fields": {
+        "title": "title",
+        "url": "URL",
+        "snippet": "container-title"
+      }
+    },
+    {
+      "id": "doaj",
+      "name": "DOAJ (open access journals)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 0.8,
+      "domains": [
+        "doaj.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "url": "https://doaj.org/api/search/articles/{query}%20islam?pageSize={limit}",
+      "results": "results",
+      "fields": {
+        "title": "bibjson.title",
+        "url": "https://doaj.org/article/{id}",
+        "snippet": "bibjson.journal.title"
+      }
+    },
+    {
+      "id": "doaj-ar",
+      "name": "DOAJ (Arabic journals)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 0.8,
+      "domains": [
+        "doaj.org"
+      ],
+      "scripts": [
+        "Arabic"
+      ],
+      "url": "https://doaj.org/api/search/articles/{query}%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85?pageSize={limit}",
+      "results": "results",
+      "fields": {
+        "title": "bibjson.title",
+        "url": "https://doaj.org/article/{id}",
+        "snippet": "bibjson.journal.title"
+      }
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo (open research)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 0.6,
+      "domains": [
+        "zenodo.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "url": "https://zenodo.org/api/records?q={query}%20islam&size={limit}",
+      "results": "hits.hits",
+      "fields": {
+        "title": "metadata.title",
+        "url": "links.self_html",
+        "snippet": "metadata.description"
+      }
+    },
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive (books)",
+      "category": "books",
+      "type": "json",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 0.7,
+      "domains": [
+        "archive.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "url": "https://archive.org/advancedsearch.php?q=({query})%20AND%20(islam%20OR%20islamic%20OR%20muslim)%20AND%20mediatype%3Atexts&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=description&rows={limit}&output=json",
+      "results": "response.docs",
+      "fields": {
+        "title": "title",
+        "url": "https://archive.org/details/{identifier}",
+        "snippet": "description"
+      }
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "en.wikipedia.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "api": "https://en.wikipedia.org/w/api.php",
+      "pageUrl": "https://en.wikipedia.org/wiki/{title}"
+    },
+    {
+      "id": "wikipedia-ar",
+      "name": "Arabic Wikipedia",
+      "category": "reference",
+      "type": "mediawiki",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "ar.wikipedia.org"
+      ],
+      "scripts": [
+        "Arabic"
+      ],
+      "api": "https://ar.wikipedia.org/w/api.php",
+      "pageUrl": "https://ar.wikipedia.org/wiki/{title}"
+    },
+    {
+      "id": "web-quran-hadith",
+      "name": "Quran and hadith sites (web search)",
+      "category": "hadith",
+      "type": "web",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "quran.com",
+        "sunnah.com",
+        "dorar.net",
+        "hadeethenc.com",
+        "altafsir.com",
+        "corpus.quran.com",
+        "tafsir.app",
+        "quranx.com"
+      ]
+    },
+    {
+      "id": "web-fiqh",
+      "name": "Fiqh and fatwa sites (web search)",
+      "category": "fiqh",
+      "type": "web",
+      "enabled": true,
+      "access": "open",
+      "weight": 1,
+      "domains": [
+        "islamweb.net",
+        "dar-alifta.org",
+        "seekersguidance.org",
+        "islamqa.info",
+        "fiqhcouncil.org",
+        "islamhouse.com"
+      ]
+    },
+    {
+      "id": "web-scholarship",
+      "name": "Scholarship and research sites (web search)",
+      "category": "research",
+      "type": "web",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 1,
+      "domains": [
+        "yaqeeninstitute.org",
+        "ilsp.law.harvard.edu",
+        "oxcis.ac.uk",
+        "iiit.org",
+        "iranicaonline.org",
+        "muslimheritage.com",
+        "shamela.ws",
+        "alukah.net"
+      ]
+    }
+  ]
+}

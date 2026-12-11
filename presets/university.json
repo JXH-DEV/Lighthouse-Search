@@ -2,6 +2,11 @@
   "version": 1,
   "name": "University",
   "description": "Reference, teaching material and scholarly literature for students and staff.",
+  "examples": [
+    "photosynthesis",
+    "fetch api",
+    "calculus textbook"
+  ],
   "privacy": {
     "protectPersonalData": true
   },

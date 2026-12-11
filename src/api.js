@@ -33,17 +33,21 @@ class HttpError extends Error {
 // hash first: timingSafeEqual needs equal lengths, and this hides the token's length
 const sameSecret = (a, b) => timingSafeEqual(...[a, b].map(v => createHash('sha256').update(v).digest()));
 
+// each key gets its own window, starting at its first request
 export function createRateLimiter(windowMs = 60_000, now = Date.now) {
-  let windowStart = now();
-  let hits = new Map();
+  const windows = new Map();
   return (key, limit) => {
-    if (now() - windowStart >= windowMs) {
-      windowStart = now();
-      hits = new Map();
+    const time = now();
+    if (windows.size > 10_000) {
+      for (const [k, w] of windows) if (time - w.start >= windowMs) windows.delete(k);
     }
-    const count = (hits.get(key) ?? 0) + 1;
-    hits.set(key, count);
-    return count <= limit;
+    let current = windows.get(key);
+    if (!current || time - current.start >= windowMs) {
+      current = { start: time, count: 0 };
+      windows.set(key, current);
+    }
+    current.count++;
+    return current.count <= limit;
   };
 }
 
@@ -69,6 +73,8 @@ const stringList = (value, max) =>
 const publicConfig = (policy, env) => ({
   name: policy.name,
   description: policy.description,
+  examples: policy.examples,
+  disclaimer: policy.disclaimer,
   categories: policy.categories,
   // source URLs and secret names stay on the server
   sources: policy.sources
@@ -182,8 +188,7 @@ export function createApi({ store, profiles, env = {}, engine = createEngine({ e
         if (draft.sources[0].type === 'web' && !webProvider(env)) throw new HttpError(400, 'set SEARXNG_URL or BRAVE_API_KEY to use web sources');
         draft.moderation = current.moderation;
         draft.privacy = current.privacy;
-        engine.clearCache();
-        return json(200, await engine.search(draft, { query }));
+        return json(200, await engine.search(draft, { query, fresh: true, detailed: true }));
       }
     }
 
