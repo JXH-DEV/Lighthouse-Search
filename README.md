@@ -57,18 +57,29 @@ Some searches are not carried out:
 | Directories | Hand-picked sites for Quran and tafsir, hadith, fiqh and fatwa, research institutes, books and Arabic references |
 | Crossref, DOAJ, Zenodo | Journal articles and open research, in English and Arabic |
 | Internet Archive | Digitised books |
+| OpenAlex | Scholarly works. Off until you add a key, see Settings |
 | Wikipedia and Arabic Wikipedia | Background reading |
 | Web search groups | Quran and hadith sites, fiqh and fatwa sites, and scholarship sites, searched page by page through SearXNG |
 
 The directory sites include Sunnah.com, Hadeeth Encyclopedia, Dorar, Altafsir,
 the Quranic Arabic Corpus, IslamWeb, Dar al-Ifta al-Misriyyah, SeekersGuidance,
-IslamQA, the Fiqh Council of North America, Yaqeen Institute, the Harvard
-Islamic Legal Studies Program, the Oxford Centre for Islamic Studies and
-Encyclopaedia Iranica.
+IslamQA, the Fiqh Council of North America, Yaqeen Institute, the Program in
+Islamic Law at Harvard, the Oxford Centre for Islamic Studies, Oxford Reference
+and Encyclopaedia Iranica.
+
+The fiqh and fatwa sites differ in method. IslamQA follows a Salafi approach.
+SeekersGuidance and Dar al-Ifta answer from the traditional Sunni schools. The
+list has no Shia sources; an administrator can add them.
 
 **Islamic Family** uses Quran.com, a short directory of family resources,
-Simple Wikipedia, Vikidia, NASA, MedlinePlus, a handful of learning sites and a
-web search group limited to approved sites.
+Simple Wikipedia, Vikidia, NASA, MedlinePlus and a handful of learning sites. It
+has no web search groups, because they can reach any page of a site, including
+pages written for adults.
+
+None of these sources is filtered for age beyond the block list. Simple Wikipedia
+and Vikidia are written by volunteers, KidsHealth and MedlinePlus cover sexual
+health, and Learning Roots is a shop. Look through the list before you give it
+to a child.
 
 The sources approve what they publish, not Lighthouse Search. The administrator
 chooses the list, and individual pages are not reviewed.
@@ -134,7 +145,7 @@ docker compose up -d --build
 
 The site is at <http://localhost:8080>. To make it available to other people,
 put an HTTPS reverse proxy (Caddy, Nginx or Cloudflare Tunnel) in front of it,
-set `TRUST_PROXY=1` and set `ACCESS_TOKEN` if the site should be private.
+set `TRUST_PROXY=private` and set `ACCESS_TOKEN` if the site should be private.
 
 ## Put it online for free on Hugging Face
 
@@ -171,6 +182,11 @@ You need a Hugging Face account.
 The Space builds the image, which takes a few minutes, and then shows the
 search page. Run a second Space with `POLICY_PRESET=islamic-family` for the
 Family edition, because each running copy serves one list.
+
+Then open `/admin` on the Space and sign in. The page shows the address the
+server sees for you. It should match your own public IP address. If it shows
+something else, all visitors may be sharing one search limit: set `TRUST_PROXY`
+to the number of proxies in front of the app.
 
 Things to know about free Spaces:
 
@@ -226,9 +242,10 @@ stops until it is fixed.
 | `POLICY_PRESET` | Starting list: `islamic-academic`, `islamic-family`, `university`, `family` or `government`. |
 | `POLICY_FILE` | Where the edited list is saved. Default `data/policy.json`. |
 | `SEARXNG_URL` | Address of SearXNG, for `web` sources. Docker sets this for you. |
+| `SOURCE_SECRET_OPENALEX` | `Bearer ` followed by a free [OpenAlex key](https://openalex.org/settings/api). Turns OpenAlex on. |
 | `BRAVE_API_KEY` | Use Brave Search for `web` sources instead of SearXNG. |
 | `CONTACT` | Your website or email, sent to sources that ask for it. |
-| `TRUST_PROXY` | How many of your own reverse proxies sit in front. `0` for none. |
+| `TRUST_PROXY` | `0` if nothing sits in front. `private` if your reverse proxy is on a private network, as on Hugging Face. Or the number of proxies. |
 | `HOST`, `PORT` | Where to listen. Default `127.0.0.1` and `8080`. |
 
 Passwords for internal sources go in variables named `SOURCE_SECRET_...`, and the

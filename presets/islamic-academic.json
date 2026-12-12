@@ -184,13 +184,13 @@
         {
           "url": "https://seekersguidance.org/",
           "title": "SeekersGuidance",
-          "description": "Answers on fiqh and spirituality from traditional scholars, plus free online courses.",
+          "description": "Answers from traditional Sunni scholars, marked by school of law, plus free online courses.",
           "keywords": "fiqh fatwa answers hanafi shafii maliki hanbali course ruling"
         },
         {
           "url": "https://islamqa.info/en",
           "title": "Islam Question and Answer",
-          "description": "Questions and answers on belief, worship and daily life.",
+          "description": "Questions and answers supervised by Shaykh Muhammad Saalih al-Munajjid, following a Salafi approach.",
           "keywords": "fatwa islamqa question answer ruling worship"
         },
         {
@@ -217,11 +217,12 @@
       "weight": 1.3,
       "domains": [
         "yaqeeninstitute.org",
-        "ilsp.law.harvard.edu",
+        "pil.law.harvard.edu",
         "oxcis.ac.uk",
         "iiit.org",
         "iranicaonline.org",
-        "muslimheritage.com"
+        "muslimheritage.com",
+        "oxfordreference.com"
       ],
       "links": [
         {
@@ -231,9 +232,9 @@
           "keywords": "research papers theology ethics modern questions yaqeen"
         },
         {
-          "url": "https://ilsp.law.harvard.edu/",
-          "title": "Islamic Legal Studies Program, Harvard Law School",
-          "description": "Research and publications on Islamic law and its history.",
+          "url": "https://pil.law.harvard.edu/",
+          "title": "Program in Islamic Law, Harvard Law School",
+          "description": "Research, a journal and resources on Islamic law and its history.",
           "keywords": "islamic law sharia legal studies research harvard fiqh jurisprudence usul"
         },
         {
@@ -259,6 +260,12 @@
           "title": "Muslim Heritage",
           "description": "Articles on the history of science and civilisation in the Muslim world.",
           "keywords": "history science civilisation golden age mathematics medicine astronomy heritage"
+        },
+        {
+          "url": "https://www.oxfordreference.com/",
+          "title": "Oxford Reference",
+          "description": "Home of the Oxford reference works on the Islamic world, formerly Oxford Islamic Studies Online. Most need a subscription.",
+          "keywords": "oxford islamic studies encyclopedia islamic world dictionary of islam reference subscription"
         }
       ]
     },
@@ -351,6 +358,29 @@
         "title": "title",
         "url": "URL",
         "snippet": "container-title"
+      }
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex (scholarly works)",
+      "category": "research",
+      "type": "json",
+      "enabled": true,
+      "access": "mixed",
+      "weight": 0.9,
+      "domains": [
+        "openalex.org"
+      ],
+      "scripts": [
+        "Latin"
+      ],
+      "url": "https://api.openalex.org/works?search={query}%20islam&per-page={limit}&select=id,display_name,primary_location",
+      "authEnv": "SOURCE_SECRET_OPENALEX",
+      "results": "results",
+      "fields": {
+        "title": "display_name",
+        "url": "id",
+        "snippet": "primary_location.source.display_name"
       }
     },
     {
@@ -521,7 +551,7 @@
       "weight": 1,
       "domains": [
         "yaqeeninstitute.org",
-        "ilsp.law.harvard.edu",
+        "pil.law.harvard.edu",
         "oxcis.ac.uk",
         "iiit.org",
         "iranicaonline.org",

@@ -84,14 +84,13 @@
       "domains": [
         "learningroots.com",
         "quran.com",
-        "hadeethenc.com",
-        "seekersguidance.org"
+        "hadeethenc.com"
       ],
       "links": [
         {
           "url": "https://www.learningroots.com/",
           "title": "Learning Roots",
-          "description": "Islamic learning resources and activities for children and families.",
+          "description": "Islamic books and activities for children, grouped by age. It is a shop, so most things cost money.",
           "keywords": "islam kids children learning prophets stories ramadan activities lessons"
         },
         {
@@ -103,14 +102,8 @@
         {
           "url": "https://hadeethenc.com/",
           "title": "Hadeeth Encyclopedia",
-          "description": "Short authentic hadith with simple explanations in many languages.",
+          "description": "Translated hadith with explanations. Some topics are for adults, so read it with your child.",
           "keywords": "hadith sayings prophet muhammad manners character explanation"
-        },
-        {
-          "url": "https://seekersguidance.org/",
-          "title": "SeekersGuidance",
-          "description": "Questions and answers on faith and daily life from traditional teachers, for parents.",
-          "keywords": "parents faith worship prayer fasting ramadan questions answers family"
         }
       ]
     },
@@ -247,23 +240,6 @@
       ],
       "scripts": [
         "Latin"
-      ]
-    },
-    {
-      "id": "web-family",
-      "name": "Approved family sites (web search)",
-      "category": "islam",
-      "type": "web",
-      "enabled": true,
-      "access": "open",
-      "weight": 1,
-      "domains": [
-        "learningroots.com",
-        "quran.com",
-        "hadeethenc.com",
-        "seekersguidance.org",
-        "kidshealth.org",
-        "khanacademy.org"
       ]
     }
   ]
