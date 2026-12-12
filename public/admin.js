@@ -199,6 +199,10 @@ function sourceFields(source) {
     field('scripts', 'Only for searches written in (optional)', el('input', { type: 'text', value: (source.scripts ?? []).join(', '), spellcheck: false }), 'Script names such as Arabic or Latin, separated by commas. Leave empty to search for everything.'),
     field('domains', 'Allowed domains', Object.assign(el('textarea', { rows: 3, spellcheck: false }), { value: (source.domains ?? []).join('\n') }), 'One per line. Results from anywhere else are discarded. Subdomains are included.'),
     ...typeFields,
+    ['json', 'feed'].includes(source.type)
+      ? el('label', { className: 'check' }, el('input', { type: 'checkbox', name: 'fullText', checked: Boolean(source.fullText) }),
+        'Show summaries in full, for sources whose terms forbid shortening their text')
+      : '',
     ['json', 'feed', 'mediawiki', 'wordpress'].includes(source.type)
       ? field('authEnv', 'Sign-in secret (optional)', el('input', { type: 'text', value: source.authEnv ?? '', spellcheck: false }),
         'For internal systems: the name of a server environment variable starting SOURCE_SECRET_. Its value is sent as the Authorization header. Never type the secret here.')
@@ -227,6 +231,7 @@ function readSource() {
   const scripts = (data.scripts ?? '').split(',').map(name => name.trim()).filter(Boolean);
   if (scripts.length) source.scripts = scripts;
   if (data.authEnv?.trim()) source.authEnv = data.authEnv.trim();
+  if (data.fullText) source.fullText = true;
   return source;
 }
 

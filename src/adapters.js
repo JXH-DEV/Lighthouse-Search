@@ -285,8 +285,9 @@ export async function runAdapter(source, query, { limit, signal, env, fetchImpl 
   }
 }
 
-export const cleanResult = raw => ({
+// fullText is for sources whose terms forbid shortening what they send
+export const cleanResult = (raw, fullText) => ({
   title: plainText(raw.title, 200),
   url: String(raw.url ?? ''),
-  snippet: plainText(raw.snippet, 320),
+  snippet: plainText(raw.snippet, fullText ? 8000 : 320),
 });

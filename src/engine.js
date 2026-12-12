@@ -108,7 +108,7 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
         // capped, in case a source returns a huge list
         for (const raw of (items ?? []).slice(0, PER_SOURCE * 5)) {
           if (rank >= PER_SOURCE) break;
-          const result = cleanResult(raw);
+          const result = cleanResult(raw, source.fullText);
           const allowed = allowedUrl(result.url, source.domains, blockedHosts);
           const url = allowed && stripTracking(allowed);
           if (!url || !result.title || isBlockedText(`${result.title} ${result.snippet} ${safeDecode(url.href)}`)) {
@@ -129,13 +129,16 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
           if (existing) {
             existing.score += score / 2;
             if (!existing.sources.includes(source.name)) existing.sources.push(source.name);
-            existing.snippet ||= result.snippet;
+            // text that must stay together comes from its own source only, not another that found the page
+            if (source.fullText) Object.assign(existing, { title: result.title, snippet: result.snippet, fixed: true });
+            else if (!existing.fixed) existing.snippet ||= result.snippet;
           } else {
             merged.set(key, {
               title: result.title,
               url: url.href,
               domain: url.hostname.replace(/^www\./, ''),
               snippet: result.snippet,
+              fixed: source.fullText,
               category: source.category,
               access: source.access,
               sources: [source.name],
@@ -156,7 +159,7 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
     const results = [...merged.values()]
       .sort((a, b) => b.score - a.score || a.url.localeCompare(b.url))
       .slice(0, MAX_RESULTS)
-      .map(({ score, ...rest }) => rest);
+      .map(({ score, fixed, ...rest }) => rest);
 
     return { blocked: false, support: isCrisisQuery(query), personalData, results, sources: reports, removed, privateOnly, withheld: eligible.length - active.length, tookMs: Date.now() - started };
   }

@@ -125,6 +125,7 @@ export function validatePolicy(input) {
       return name;
     });
     if (scripts.length) out.scripts = scripts;
+    if (s.fullText) out.fullText = true;
 
     if (s.authEnv) {
       if (!SECRET_ENV.test(s.authEnv)) problems.push(`${where} authEnv must be an environment variable name starting with SOURCE_SECRET_`);

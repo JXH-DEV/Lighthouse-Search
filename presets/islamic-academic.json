@@ -153,6 +153,30 @@
       ]
     },
     {
+      "id": "dorar",
+      "name": "Dorar hadith encyclopedia (الدرر السنية)",
+      "category": "hadith",
+      "type": "json",
+      "enabled": true,
+      "access": "open",
+      "weight": 1.2,
+      "domains": [
+        "dorar.net"
+      ],
+      "scripts": [
+        "Arabic"
+      ],
+      "url": "https://dorar.net/api/v1/hadith/search?q={query}&limit={limit}",
+      "authEnv": "SOURCE_SECRET_DORAR",
+      "fullText": true,
+      "results": "data",
+      "fields": {
+        "title": "{source} ({page_or_number}) · الدرر السنية",
+        "url": "url",
+        "snippet": "خلاصة حكم المحدث: {grade} (المحدث: {muhaddith}، الراوي: {narrator}) — {text}"
+      }
+    },
+    {
       "id": "fiqh-directory",
       "name": "Fiqh and fatwa directory",
       "category": "fiqh",

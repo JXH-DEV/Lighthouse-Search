@@ -58,6 +58,7 @@ Some searches are not carried out:
 | Crossref, DOAJ, Zenodo | Journal articles and open research, in English and Arabic |
 | Internet Archive | Digitised books |
 | OpenAlex | Scholarly works. Off until you add a key, see Settings |
+| Dorar (الدرر السنية) | Hadith with their grading, for searches in Arabic. Off until you add a token, see below |
 | Wikipedia and Arabic Wikipedia | Background reading |
 | Web search groups | Quran and hadith sites, fiqh and fatwa sites, and scholarship sites, searched page by page through SearXNG |
 
@@ -83,6 +84,22 @@ to a child.
 
 The sources approve what they publish, not Lighthouse Search. The administrator
 chooses the list, and individual pages are not reviewed.
+
+### Turning on Dorar
+
+Dorar gives access to its hadith API to people it approves.
+
+1. Read the [terms of use](https://dorar.net/api-services/terms). You agree to
+   them by using the API.
+2. Send the [access request](https://dorar.net/api-services/request). Dorar
+   reviews it by hand, asks for a way to check your site before it goes public,
+   and emails a token.
+3. Set `SOURCE_SECRET_DORAR` to `Bearer ` followed by the token, in `.env` or as
+   a secret on your Space, and restart.
+
+The app already shows each grading in full ahead of the hadith, names Dorar and
+links to the hadith's page. Keep it that way if you edit the source. Gradings
+include weak and fabricated narrations, so read the grading before the text.
 
 ## Privacy
 
@@ -243,6 +260,7 @@ stops until it is fixed.
 | `POLICY_FILE` | Where the edited list is saved. Default `data/policy.json`. |
 | `SEARXNG_URL` | Address of SearXNG, for `web` sources. Docker sets this for you. |
 | `SOURCE_SECRET_OPENALEX` | `Bearer ` followed by a free [OpenAlex key](https://openalex.org/settings/api). Turns OpenAlex on. |
+| `SOURCE_SECRET_DORAR` | `Bearer ` followed by your Dorar token. Turns Dorar on. |
 | `BRAVE_API_KEY` | Use Brave Search for `web` sources instead of SearXNG. |
 | `CONTACT` | Your website or email, sent to sources that ask for it. |
 | `TRUST_PROXY` | `0` if nothing sits in front. `private` if your reverse proxy is on a private network, as on Hugging Face. Or the number of proxies. |
