@@ -144,20 +144,64 @@ The site is at <http://localhost:8080>. To let other people use it, put an HTTPS
 reverse proxy such as Caddy, Nginx or Cloudflare Tunnel in front of it and set
 `TRUST_PROXY=private`. Set `ACCESS_TOKEN` as well if the site should be private.
 
-### Online for free on Hugging Face
+### Online for free on Render
 
-A free Hugging Face Space runs the app and SearXNG in one container. You need a
-Hugging Face account.
+[Render](https://render.com) has a free plan that runs the app and SearXNG in one
+container, built straight from this repository. You don't need to download
+anything.
 
-1. Choose **New Space**, pick **Docker** as the SDK and the blank template, and
-   make the Space public.
-2. In the Space's **Settings**, under **Variables and secrets**, add the secret
-   `ADMIN_TOKEN`: a long random string of at least 16 characters.
-3. For the Family edition, add the variable `POLICY_PRESET` set to
-   `islamic-family`. You can also set `CONTACT` to your website or email, which
-   Wikimedia and Crossref ask for.
-4. From the `Lighthouse-Search` folder, download your empty Space next to it and
-   copy the app into it:
+1. [Create a Render account](https://dashboard.render.com/register). Signing in
+   with GitHub is easiest.
+2. Choose **New**, then **Web Service**, then **Public Git Repository**, and
+   paste `https://github.com/JXH-DEV/Lighthouse-Search`.
+3. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Language | Docker |
+   | Branch | `main` |
+   | Dockerfile Path | `deploy/huggingface/Dockerfile` |
+   | Instance Type | Free |
+   | Health Check Path (under Advanced) | `/api/health` |
+
+4. Add these environment variables:
+   - `ADMIN_TOKEN`: a long random string of at least 16 characters.
+   - `TRUST_PROXY`: `3`.
+   - For the Family edition, `POLICY_PRESET`: `islamic-family`.
+   - Optionally `CONTACT`: your website or email, which Wikimedia and Crossref
+     ask for.
+5. Deploy. The first build takes a few minutes, then the search page is at your
+   `onrender.com` address.
+
+Then open `/admin` on that address and sign in. The page shows the address the
+server sees for you, which should be your own public IP address. If it isn't,
+all visitors may be sharing one search limit, so change `TRUST_PROXY`.
+
+On the free plan:
+
+- The site sleeps after 15 minutes without visitors and takes about a minute to
+  wake.
+- Changes made in `/admin` are lost when it sleeps or restarts. To keep them, use
+  **Export JSON**, replace the matching file in `presets/` in your copy of the
+  repository and deploy again.
+- An account gets 750 free hours a month. That covers one site, but two editions
+  can't both stay awake all month.
+- Render doesn't intend free services for production and may suspend one that
+  makes an unusual number of outside requests. Move to a paid plan if many
+  people use it.
+- Search engines sometimes slow down or ask for a CAPTCHA when one host searches
+  a lot. The web search groups then return nothing and the other sources keep
+  working.
+
+### Online on Hugging Face (paid)
+
+Hugging Face needs a PRO subscription to create a Docker Space. With one:
+
+1. Choose **New Space**, pick **Docker** and the blank template.
+2. In the Space's **Settings**, add the secret `ADMIN_TOKEN`, and the variable
+   `POLICY_PRESET` if you want the Family edition.
+3. From the downloaded `Lighthouse-Search` folder, fetch your Space and copy the
+   app into it:
 
    ```powershell
    git clone https://huggingface.co/spaces/YOUR-NAME/YOUR-SPACE ../YOUR-SPACE
@@ -167,8 +211,8 @@ Hugging Face account.
    node deploy/huggingface/prepare.mjs ../YOUR-SPACE
    ```
 
-5. Upload it. When Git asks for a password, use a Hugging Face access token with
-   write access.
+4. Upload it, using a Hugging Face access token with write access as the
+   password:
 
    ```powershell
    cd ../YOUR-SPACE
@@ -186,22 +230,8 @@ Hugging Face account.
    git push
    ```
 
-The Space takes a few minutes to build and then shows the search page. Each
-running copy serves one list, so use a second Space if you want both editions.
-
-Then open `/admin` on the Space and sign in. The page shows the address the
-server sees for you, which should be your own public IP address. If it isn't,
-all visitors may be sharing one search limit. Set `TRUST_PROXY` to the number of
-proxies in front of the app.
-
-On a free Space:
-
-- The Space sleeps when nobody visits and takes a moment to wake up.
-- Changes made in `/admin` are lost when the Space restarts. To keep them, use
-  **Export JSON**, replace the matching file in `presets/` and upload again.
-- Search engines sometimes slow down or ask for a CAPTCHA when one host searches
-  a lot. The web search groups then return nothing and the other sources keep
-  working.
+Then check the address shown in `/admin`, as for Render. Here `TRUST_PROXY` is
+already set.
 
 ### A read-only demo on Netlify
 
@@ -243,7 +273,7 @@ A source can be limited to searches written in one script, such as `Arabic` or
 
 ## Settings
 
-Put these in `.env`, or in your Space's variables and secrets.
+Put these in `.env`, or in your host's environment variables.
 
 | Setting | Meaning |
 |---|---|
@@ -254,10 +284,10 @@ Put these in `.env`, or in your Space's variables and secrets.
 | `CONTACT` | Your website or email, sent to sources that ask for it |
 | `SOURCE_SECRET_OPENALEX` | Turns on [OpenAlex](#openalex) |
 | `SOURCE_SECRET_DORAR` | Turns on [Dorar](#dorar) |
-| `SEARXNG_URL` | Address of SearXNG. Docker and the Space set it for you |
+| `SEARXNG_URL` | Address of SearXNG. The Docker setups set it for you |
 | `SEARXNG_SECRET` | Any long random string, for SearXNG under Docker |
 | `BRAVE_API_KEY` | Use Brave Search for web search groups instead of SearXNG |
-| `TRUST_PROXY` | `0` if nothing sits in front, `private` if your reverse proxy is on a private network, or the number of proxies |
+| `TRUST_PROXY` | `0` if nothing sits in front, `private` if your reverse proxy is on a private network, or the number of proxies (`3` on Render) |
 | `HOST`, `PORT` | Where to listen. Default `127.0.0.1` and `8080` |
 
 Passwords for your own internal sources go in settings named
