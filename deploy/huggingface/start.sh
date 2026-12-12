@@ -1,5 +1,4 @@
 #!/bin/sh
-# Runs SearXNG and the search app in one container. SearXNG listens on localhost only.
 set -eu
 
 export SEARXNG_SECRET="${SEARXNG_SECRET:-$(head -c 24 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9')}"
@@ -8,7 +7,6 @@ export SEARXNG_PORT=8888
 export GRANIAN_HOST=127.0.0.1
 export SEARXNG_URL="http://127.0.0.1:${SEARXNG_PORT}"
 
-# restart SearXNG whenever it exits, waiting longer each time it fails quickly
 keep_searxng_running() {
   delay=2
   while true; do
@@ -33,6 +31,5 @@ stop() {
 }
 trap stop TERM INT
 
-# the container exits when the app does, so the host restarts it
 wait "$app"
 exit 1

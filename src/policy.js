@@ -14,7 +14,6 @@ const DOMAIN = /^(localhost|(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z0-
 // the only env vars a source may send, so it can't leak ADMIN_TOKEN
 const SECRET_ENV = /^SOURCE_SECRET_[A-Z0-9_]{1,60}$/;
 
-// a test for text written in a Unicode script such as Arabic or Latin, or null if there is no such script
 export function scriptTest(name) {
   if (typeof name !== 'string' || !/^[A-Z][a-z]{2,20}$/.test(name)) return null;
   try {

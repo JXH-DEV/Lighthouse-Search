@@ -1,4 +1,3 @@
-// The page scripts run in a browser, so no other test would notice a syntax error in them.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { readdir } from 'node:fs/promises';

@@ -208,7 +208,6 @@ async function searchWeb(source, query, limit, options, env) {
     const data = await fetchJson(url, { ...options, domains: [], headers: { 'x-subscription-token': env.BRAVE_API_KEY } });
     return (data.web?.results ?? []).map(r => ({ title: r.title, url: r.url, snippet: r.description }));
   }));
-  // one failing group of domains shouldn't hide what the others found
   const pages = settled.filter(r => r.status === 'fulfilled').map(r => r.value);
   if (!pages.length) throw settled[0].reason;
   // interleave, so the first group of domains doesn't take all the top spots
@@ -285,7 +284,6 @@ export async function runAdapter(source, query, { limit, signal, env, fetchImpl 
   }
 }
 
-// fullText is for sources whose terms forbid shortening what they send
 export const cleanResult = (raw, fullText) => ({
   title: plainText(raw.title, 200),
   url: String(raw.url ?? ''),

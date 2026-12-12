@@ -5,7 +5,6 @@ use_default_settings:
       - brave
       - bing
 
-# Brave and Bing are off by default in SearXNG, so switch them on here.
 engines:
   - name: duckduckgo
     disabled: false
@@ -26,7 +25,6 @@ search:
     - json
 
 server:
-  # replaced by SEARXNG_SECRET
   secret_key: "change-me"
   limiter: false
   image_proxy: false

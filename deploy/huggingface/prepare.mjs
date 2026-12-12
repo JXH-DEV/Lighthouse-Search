@@ -1,5 +1,3 @@
-// Copies what a Hugging Face Docker Space needs into a folder, ready to commit and push.
-// Usage: node deploy/huggingface/prepare.mjs <folder of your cloned Space>
 import { cpSync, copyFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

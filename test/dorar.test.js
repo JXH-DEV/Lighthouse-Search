@@ -1,5 +1,3 @@
-// Dorar's terms: a hadith is never shown without its grading, the grading is never shortened,
-// Dorar is named, and each result links to the page its API gives.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createEngine } from '../src/engine.js';
@@ -11,7 +9,6 @@ const dorar = academic.sources.find(s => s.id === 'dorar');
 const env = { SOURCE_SECRET_DORAR: 'Bearer test-token' };
 const QUERY = 'النية';
 
-// the shape in Dorar's API documentation, made long enough to be cut by the usual summary limit
 const hadith = {
   id: '45wXAdej', text: `إنما الأعمال بالنيات ${'وإنما لكل امرئ ما نوى '.repeat(30)}آخر الحديث`, narrator: 'عمر بن الخطاب',
   muhaddith: 'البخاري', source: 'صحيح البخاري', page_or_number: '1', grade: '[صحيح]', degree: 1, url: 'https://dorar.net/h/45wXAdej',
@@ -33,7 +30,6 @@ test('a result carries its whole grading, names Dorar and links to the hadith', 
   assert.match(results[0].title, /الدرر السنية/);
   assert.match(results[0].snippet, /^خلاصة حكم المحدث: \[صحيح\]/);
   assert.ok(results[0].snippet.endsWith('آخر الحديث'), 'the text is not cut short');
-  // titles show up in places without summaries, so they never hold hadith text
   assert.ok(!results[0].title.includes('الأعمال'));
 });
 

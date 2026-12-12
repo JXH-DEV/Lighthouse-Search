@@ -33,7 +33,6 @@ class HttpError extends Error {
 // hash first: timingSafeEqual needs equal lengths, and this hides the token's length
 const sameSecret = (a, b) => timingSafeEqual(...[a, b].map(v => createHash('sha256').update(v).digest()));
 
-// each key gets its own window, starting at its first request
 export function createRateLimiter(windowMs = 60_000, now = Date.now) {
   const windows = new Map();
   return (key, limit) => {

@@ -18,19 +18,13 @@ export function plainText(value, max = 300) {
   return out.length <= max ? out : `${out.slice(0, max).replace(/\s+\S*$/, '')}…`;
 }
 
-// NFKD already folds hamza and madda forms of alef, yeh and waw, and drops vowel marks
-// (tatweel is removed, alef wasla, alef maqsura and teh marbuta become alef, yeh and heh)
 const foldArabic = value => value.replace(/ـ/g, '').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 
-// drops the leading definite article (al-), so the same word matches with or without it
 const bareArabic = word => (word.length > 4 && word.startsWith('ال') ? word.slice(2) : word);
 
-// lowercased, without accents or Arabic vowel marks
 export const words = value =>
   foldArabic(String(value).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()).match(/[\p{L}\p{N}]+/gu)?.map(bareArabic) ?? [];
 
-// Whole words only, so blocking "sex" doesn't block "Essex". A trailing * in a term
-// also matches longer words, so "sex*" covers "sexual".
 export function termMatcher(terms) {
   const patterns = terms.map(term => {
     const prefix = term.trim().endsWith('*');

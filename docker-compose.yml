@@ -2,7 +2,6 @@ services:
   app:
     build: .
     restart: unless-stopped
-    # Only this machine can reach it. To serve other people, put an HTTPS reverse proxy in front.
     ports:
       - "127.0.0.1:8080:8080"
     env_file:

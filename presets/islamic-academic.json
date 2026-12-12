@@ -173,7 +173,7 @@
       "fields": {
         "title": "{source} ({page_or_number}) · الدرر السنية",
         "url": "url",
-        "snippet": "خلاصة حكم المحدث: {grade} (المحدث: {muhaddith}، الراوي: {narrator}) — {text}"
+        "snippet": "خلاصة حكم المحدث: {grade} (المحدث: {muhaddith}، الراوي: {narrator}) · {text}"
       }
     },
     {

@@ -7,12 +7,10 @@ export const MAX_QUERY = 200;
 const PER_SOURCE = 10;
 const MAX_RESULTS = 60;
 const CACHE_TTL = 5 * 60_000;
-// web sources depend on search engines that throttle, so their answers are kept longer
 const WEB_CACHE_TTL = 30 * 60_000;
 const CACHE_MAX = 300;
 const BREAKER_FAILURES = 2;
 const BREAKER_PAUSE = 60_000;
-// also checked on blocked searches, so the helpline note still shows
 const isCrisisQuery = termMatcher([
   'suicide', 'suicidal', 'self harm', 'kill myself', 'killing myself', 'end my life', 'want to die', 'hurt myself', 'cutting myself',
   'انتحار', 'اريد ان اموت', 'انهي حياتي', 'اقتل نفسي',
@@ -33,7 +31,6 @@ export function allowedUrl(value, domains, blockedDomains) {
   return hostMatches(host, domains) && !hostMatches(host, blockedDomains) ? url : null;
 }
 
-// a source with scripts is only searched when the query has letters from one of them
 const usesScript = (source, query) => !source.scripts || source.scripts.some(name => scriptTest(name)?.test(query));
 
 export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date.now } = {}) {
@@ -44,7 +41,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
 
   async function querySource(source, query, fresh) {
     const definition = JSON.stringify(source);
-    // case and spacing don't change what sources return, so they share a cache entry
     const key = JSON.stringify([definition, query.toLowerCase()]);
     const cached = !fresh && cache.get(key);
     if (cached && now() - cached.at < (source.type === 'web' ? WEB_CACHE_TTL : CACHE_TTL)) return cached.items;
@@ -59,7 +55,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       throw error;
     }
     failures.delete(definition);
-    // search engines behind a web source often answer empty when they are throttling, so that isn't kept
     if (fresh || (source.type === 'web' && !items.length)) return items;
     cache.delete(key);
     cache.set(key, { at: now(), items });
@@ -67,8 +62,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
     return items;
   }
 
-  // Anything the searcher passes in can only narrow what the policy allows. Admin tests
-  // set fresh (skip the cache) and detailed (show why a source failed).
   async function search(policy, { query, category = 'all', openOnly = false, privateMode = false, exclude = [], blockedDomains = [], blockedTerms = [], fresh = false, detailed = false }) {
     const started = Date.now();
     const blockedHosts = [...policy.moderation.blockedDomains, ...blockedDomains];
@@ -85,7 +78,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       (!openOnly || s.access === 'open') &&
       // hide web sources when there's no provider to run them
       (s.type !== 'web' || webProvider(env)) &&
-      // and sources whose secret isn't set. An admin test still runs them, to say what's missing.
       (!s.authEnv || env[s.authEnv] || detailed));
     // "links" sources are matched right here. Every other type sends the words somewhere.
     const privateOnly = privateMode || personalData.length > 0;
@@ -129,7 +121,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
           if (existing) {
             existing.score += score / 2;
             if (!existing.sources.includes(source.name)) existing.sources.push(source.name);
-            // text that must stay together comes from its own source only, not another that found the page
             if (source.fullText) Object.assign(existing, { title: result.title, snippet: result.snippet, fixed: true });
             else if (!existing.fixed) existing.snippet ||= result.snippet;
           } else {
@@ -149,7 +140,6 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       } catch (error) {
         const timedOut = error.name === 'TimeoutError' || error.name === 'AbortError';
         report.status = timedOut ? 'timeout' : 'error';
-        // raw errors can leak internal addresses and upstream details, so searchers get a short label
         report.error = timedOut ? 'timed out' : !(error instanceof SourceError) ? 'could not reach source' : detailed ? error.message : 'source unavailable';
       }
       report.ms = Date.now() - begun;
