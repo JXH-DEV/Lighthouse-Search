@@ -67,6 +67,7 @@ async function start() {
 async function loadAdmin() {
   const data = await api('/api/admin/policy', { headers: auth() });
   state.revision = data.revision;
+  $('your-address').textContent = `The server sees your address as ${data.yourAddress}. The search rate limit counts by this address, so it should be yours and not a proxy's.`;
   $('sign-out').hidden = false;
   if (!data.webProvider) {
     $('banner').hidden = false;
@@ -110,8 +111,7 @@ function fillForm() {
   $('policy-name').value = policy.name;
   $('policy-description').value = policy.description;
   $('policy-disclaimer').value = policy.disclaimer ?? '';
-  $('examples').value = (policy.examples ?? []).join('
-');
+  $('examples').value = (policy.examples ?? []).join('\n');
   $('categories').value = policy.categories.map(c => `${c.id} | ${c.label}`).join('\n');
   $('blocked-domains').value = policy.moderation.blockedDomains.join('\n');
   $('blocked-terms').value = policy.moderation.blockedTerms.join('\n');
@@ -318,7 +318,7 @@ $('discard').addEventListener('click', () => {
 
 $('export').addEventListener('click', () => {
   const url = URL.createObjectURL(new Blob([`${JSON.stringify(readForm(), null, 2)}\n`], { type: 'application/json' }));
-  el('a', { href: url, download: 'curated-search-policy.json' }).click();
+  el('a', { href: url, download: 'lighthouse-search-policy.json' }).click();
   URL.revokeObjectURL(url);
 });
 

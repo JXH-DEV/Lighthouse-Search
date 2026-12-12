@@ -6,6 +6,7 @@ import { extname, join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SECURITY_HEADERS, createApi, json } from './src/api.js';
+import { clientAddress } from './src/client.js';
 import { loadProfiles } from './src/profiles.js';
 import { fileStore } from './src/store.js';
 
@@ -43,11 +44,7 @@ export function createApp({ env = process.env, demo = false } = {}) {
       // glue the strings together: resolving against a base would read "//host/x" as another host
       const url = new URL(`http://localhost${req.url.startsWith('/') ? req.url : '/'}`);
       if (!url.pathname.startsWith('/api/')) return await serveStatic(url.pathname, req.method, res);
-      // Anyone can fake X-Forwarded-For. TRUST_PROXY is how many proxies of ours sit in front,
-      // and each one adds an entry, so the client is that many entries from the end.
-      const hops = Number(env.TRUST_PROXY) || 0;
-      const forwarded = req.headers['x-forwarded-for']?.split(',').map(entry => entry.trim());
-      const ip = (hops > 0 && forwarded?.at(-hops)) || req.socket.remoteAddress;
+      const ip = clientAddress(req.socket.remoteAddress, req.headers['x-forwarded-for'], env.TRUST_PROXY);
       const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
       const request = new Request(url, {
         method: req.method,

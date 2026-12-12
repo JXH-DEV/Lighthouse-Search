@@ -78,7 +78,7 @@ const publicConfig = (policy, env) => ({
   categories: policy.categories,
   // source URLs and secret names stay on the server
   sources: policy.sources
-    .filter(s => s.enabled && (s.type !== 'web' || webProvider(env)))
+    .filter(s => s.enabled && (s.type !== 'web' || webProvider(env)) && (!s.authEnv || env[s.authEnv]))
     .map(({ id, name, category, domains, type }) => ({ id, name, category, domains, local: type === 'links' })),
 });
 
@@ -164,7 +164,7 @@ export function createApi({ store, profiles, env = {}, engine = createEngine({ e
       }
       const current = await store.load();
       if (path === '/api/admin/policy' && method === 'GET') {
-        return json(200, { policy: current, revision: revision(current), webProvider: webProvider(env) });
+        return json(200, { policy: current, revision: revision(current), webProvider: webProvider(env), yourAddress: ip });
       }
       if (path === '/api/admin/policy' && method === 'PUT') {
         const body = await readJson(request, POLICY_BODY_LIMIT);

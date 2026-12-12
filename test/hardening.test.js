@@ -164,3 +164,13 @@ test('web answers are kept longer than other answers', async () => {
   await engine.search(p, { query: 'zakat' });
   assert.deepEqual(calls, { web: 1, json: 2 });
 });
+
+test('a source waiting for its secret stays hidden until the secret is set', async () => {
+  const locked = source({ id: 'locked', authEnv: 'SOURCE_SECRET_K' });
+  const fetchImpl = async () => Response.json({ items: [] });
+  const ids = async env => (await createEngine({ env, fetchImpl }).search(policy([source(), locked]), { query: 'x' })).sources.map(s => s.id);
+  assert.deepEqual(await ids({}), ['one']);
+  assert.deepEqual(await ids({ SOURCE_SECRET_K: 'Bearer k' }), ['one', 'locked']);
+  const test = await createEngine({ fetchImpl }).search(policy([locked]), { query: 'x', fresh: true, detailed: true });
+  assert.match(test.sources[0].error, /SOURCE_SECRET_K is not set/);
+});

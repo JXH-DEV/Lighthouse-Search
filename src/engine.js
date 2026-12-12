@@ -84,7 +84,9 @@ export function createEngine({ env = {}, fetchImpl, timeoutMs = 6000, now = Date
       (category === 'all' || s.category === category) &&
       (!openOnly || s.access === 'open') &&
       // hide web sources when there's no provider to run them
-      (s.type !== 'web' || webProvider(env)));
+      (s.type !== 'web' || webProvider(env)) &&
+      // and sources whose secret isn't set. An admin test still runs them, to say what's missing.
+      (!s.authEnv || env[s.authEnv] || detailed));
     // "links" sources are matched right here. Every other type sends the words somewhere.
     const privateOnly = privateMode || personalData.length > 0;
     const active = privateOnly ? eligible.filter(s => s.type === 'links') : eligible;
